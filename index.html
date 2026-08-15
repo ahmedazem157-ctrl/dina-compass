@@ -859,6 +859,165 @@ function tierForBank(bankKey){
 </script>
 <script>
 /* ============================================================
+   أسئلة إضافية — بوصلة أنماط التعلّم (رفع عدد الأسئلة لكل مرحلة)
+   ============================================================ */
+QBANKS.kg.push(
+ {styles:['V','A','K','R'],
+  ar:{t:"لما تسوّي عمل فني (رسمة أو أشغال يدوية)، تحب أكثر:", o:["تشوف نموذج جاهز وتقلّده","تسمع المعلمة تشرح الخطوات","تجرب بيدك من غير ما تشوف نموذج","تتبع ورقة فيها خطوات مكتوبة"]},
+  en:{t:"When making an art project, you like most to:", o:["Look at a finished example and copy it","Listen to the teacher explain the steps","Try it with your hands without an example","Follow a paper with written steps"]},
+  fr:{t:"Pour faire un projet artistique, tu aimes surtout :", o:["Regarder un modèle fini et le copier","Écouter la maîtresse expliquer les étapes","Essayer avec tes mains sans exemple","Suivre une feuille avec les étapes écrites"]}},
+ {styles:['V','A','K','R'],
+  ar:{t:"في نشاط الموسيقى، تحب أكثر:", o:["تشوف حركات المعلمة وتقلّدها","تسمع اللحن وتغني معه","تدق على الطبلة أو تتحرك","تتابع كلمات الأنشودة المكتوبة"]},
+  en:{t:"In a music activity, you like most to:", o:["Watch the teacher's moves and copy them","Listen to the tune and sing along","Bang a drum or move around","Follow the written song words"]},
+  fr:{t:"En activité musicale, tu aimes surtout :", o:["Regarder les gestes et les imiter","Écouter la mélodie et chanter","Taper sur un tambour ou bouger","Suivre les paroles écrites"]}},
+ {styles:['V','A','K','R'],
+  ar:{t:"لو المعلمة عطتك لعبة تركيب جديدة، أول شي تسوّيه:", o:["تتأمل صورة الشكل النهائي","تسأل المعلمة تشرح لك","تبدأ تجرب وتركّب على طول","تقرأ التعليمات المكتوبة إذا موجودة"]},
+  en:{t:"With a new building toy, the first thing you do is:", o:["Look at the picture of the final shape","Ask the teacher to explain","Start trying and building right away","Read the instructions if there are any"]},
+  fr:{t:"Avec un nouveau jeu de construction, tu fais d\u2019abord :", o:["Regarder l\u2019image du résultat final","Demander à la maîtresse d\u2019expliquer","Commencer à essayer tout de suite","Lire les instructions si disponibles"]}},
+ {styles:['V','A','K','R'],
+  ar:{t:"تتذكر اسم صديق جديد في الفصل أسهل لو:", o:["شفت شكله وربطته بشي يميّزه","سمعت اسمه يتكرر عدة مرات","لعبتوا سوا نشاط معين","شفت اسمه مكتوبًا على بطاقة"]},
+  en:{t:"You remember a new classmate's name easier if:", o:["You saw their face and linked it to something","You heard the name repeated a few times","You played an activity together","You saw the name written on a card"]},
+  fr:{t:"Tu te souviens du nom d\u2019un nouveau camarade plus facilement si :", o:["Tu as vu son visage et l\u2019as associé à quelque chose","Tu as entendu le nom répété plusieurs fois","Vous avez joué une activité ensemble","Tu as vu le nom écrit sur une carte"]}}
+);
+QBANKS.primaryLower.push(
+ {styles:['V','A','K','R'],
+  ar:{t:"عند حفظ سورة أو نص قصير، أستعين بـ:", o:["تكرار قراءته بصريًا عدة مرات","الاستماع لتسجيل صوتي له وترديده","كتابته أو الإشارة بيدي أثناء الحفظ","تكراره بصوت عالٍ وأنا أمشي"]},
+  en:{t:"To memorize a short passage, I use:", o:["Reading it visually several times","Listening to an audio recording and repeating","Writing it or gesturing while memorizing","Repeating it aloud while walking"]},
+  fr:{t:"Pour mémoriser un court texte, j\u2019utilise :", o:["Le relire visuellement plusieurs fois","Écouter un enregistrement et répéter","L\u2019écrire ou faire des gestes en mémorisant","Le répéter à voix haute en marchant"]}},
+ {styles:['V','A','K','R'],
+  ar:{t:"في حصة الرياضة أو النشاط البدني، أتعلم حركة جديدة أسرع لو:", o:["شفت المعلم يطبّقها أمامي","سمعت وصفًا تفصيليًا لها","جرّبتها بنفسي مباشرة","قرأت خطواتها من كتيّب"]},
+  en:{t:"In PE, I learn a new movement faster if:", o:["I watch the teacher demonstrate it","I hear a detailed description of it","I try it myself right away","I read its steps from a booklet"]},
+  fr:{t:"En sport, j\u2019apprends un nouveau mouvement plus vite si :", o:["Je vois le professeur le faire","J\u2019entends une description détaillée","Je l\u2019essaie moi-même directement","J\u2019en lis les étapes dans un livret"]}},
+ {styles:['V','A','K','R'],
+  ar:{t:"عند تلوين خريطة أو رسم في حصة الاجتماعيات، أستمتع لأن:", o:["الألوان تساعدني أفهم وأتذكر","المعلم يشرح كل جزء أثناء التلوين","التلوين نشاط يدي أستمتع بحركته","أقرأ أسماء الأماكن وأنا ألوّن"]},
+  en:{t:"Coloring a map in social studies, I enjoy it because:", o:["Colors help me understand and remember","The teacher explains each part while coloring","Coloring is a hands-on activity I enjoy","I read place names while coloring"]},
+  fr:{t:"En coloriant une carte, j\u2019aime ça parce que :", o:["Les couleurs m\u2019aident à comprendre","Le professeur explique chaque partie","Colorier est une activité manuelle agréable","Je lis les noms des lieux en coloriant"]}},
+ {styles:['V','A','K','R'],
+  ar:{t:"عندما أخطئ في حل مسألة، أفهم خطئي بشكل أفضل عندما:", o:["يرسم لي المعلم الخطأ على السبورة","يشرح لي المعلم شفهيًا أين أخطأت","أعيد حل المسألة بنفسي خطوة بخطوة","أقرأ الحل الصحيح مكتوبًا وأقارنه"]},
+  en:{t:"When I make a mistake, I understand it better when:", o:["The teacher draws the mistake on the board","The teacher explains verbally where I went wrong","I redo the problem myself step by step","I read the correct written solution and compare"]},
+  fr:{t:"Quand je me trompe, je comprends mieux quand :", o:["Le professeur dessine l\u2019erreur au tableau","Le professeur explique oralement l\u2019erreur","Je refais le problème moi-même","Je lis la solution correcte et compare"]}}
+);
+QBANKS.primaryUpper.push(
+ {styles:['V','A','K','R'],
+  ar:{t:"عند إعداد تقرير قراءة عن كتاب، أبدأ عادة بـ:", o:["رسم خريطة ذهنية لأحداث القصة","مناقشة القصة مع أحد قبل الكتابة","تمثيل مشهد من القصة لأفهمها أعمق","قراءة القصة أكثر من مرة وتدوين ملاحظات"]},
+  en:{t:"Preparing a book report, I usually start by:", o:["Drawing a mind map of the story events","Discussing the story with someone first","Acting out a scene to understand it deeper","Reading it more than once and taking notes"]},
+  fr:{t:"Pour un compte-rendu de lecture, je commence par :", o:["Dessiner une carte mentale des événements","Discuter de l\u2019histoire avec quelqu\u2019un d\u2019abord","Mimer une scène pour mieux comprendre","Relire l\u2019histoire et prendre des notes"]}},
+ {styles:['V','A','K','R'],
+  ar:{t:"في حصة الحاسب، أتعلم مهارة برمجية جديدة أسرع عبر:", o:["مشاهدة فيديو توضيحي للخطوات","الاستماع لشرح المعلم مباشرة","تجربة الكود بنفسي وتعديله مباشرة","قراءة الدليل المكتوب خطوة بخطوة"]},
+  en:{t:"In computer class, I learn a new coding skill faster via:", o:["Watching a step-by-step video","Listening to the teacher's direct explanation","Trying the code myself and editing it","Reading a written step-by-step guide"]},
+  fr:{t:"En informatique, j\u2019apprends plus vite une compétence via :", o:["Une vidéo explicative étape par étape","L\u2019explication directe du professeur","Essayer le code moi-même","Un guide écrit étape par étape"]}},
+ {styles:['V','A','K','R'],
+  ar:{t:"عندما أستعد لمسابقة أو اختبار شفهي، أتدرب بـ:", o:["تصور نفسي أتحدث أمام الجمهور","تسجيل صوتي والاستماع لنفسي","التدرب فعليًا أمام المرآة أو العائلة","كتابة ما سأقوله كاملًا ومراجعته"]},
+  en:{t:"Preparing for an oral competition, I practice by:", o:["Visualizing myself speaking to an audience","Recording my voice and listening back","Practicing physically in front of a mirror/family","Writing out everything I'll say and reviewing it"]},
+  fr:{t:"Pour un concours oral, je m\u2019entraîne en :", o:["M\u2019imaginant parler devant un public","M\u2019enregistrant et en m\u2019écoutant","M\u2019entraînant devant un miroir/la famille","Écrivant tout ce que je dirai"]}},
+ {styles:['V','A','K','R'],
+  ar:{t:"أفضل طريقة لفهم خريطة جغرافية جديدة:", o:["تتبع الألوان والرموز البصرية عليها","الاستماع لشرح المعلم عن كل منطقة","تتبع المسارات بإصبعي وأنا أتنقل عليها","قراءة وصف كل منطقة من الكتاب"]},
+  en:{t:"My best way to understand a new geography map:", o:["Following its colors and visual symbols","Listening to the teacher explain each region","Tracing routes with my finger","Reading each region's description in the book"]},
+  fr:{t:"Ma meilleure façon de comprendre une carte :", o:["Suivre les couleurs et symboles visuels","Écouter le professeur expliquer chaque région","Suivre les routes avec mon doigt","Lire la description de chaque région"]}}
+);
+QBANKS.intermediate.push(
+ {styles:['V','A','K','R'],
+  ar:{t:"عند تحضير مشروع علمي للمعرض المدرسي، أفضّل أن أبدأ بـ:", o:["تصميم بوستر أو رسم توضيحي للفكرة","مناقشة الفكرة مع فريقي بصوت عالٍ","بناء نموذج تجريبي مباشرة","كتابة خطة بحثية مفصّلة أولًا"]},
+  en:{t:"Preparing a science fair project, I prefer to start with:", o:["Designing a poster or diagram of the idea","Discussing the idea aloud with my team","Building a prototype right away","Writing a detailed research plan first"]},
+  fr:{t:"Pour un projet scientifique, je préfère commencer par :", o:["Concevoir une affiche ou un schéma","Discuter l\u2019idée à voix haute avec l\u2019équipe","Construire un prototype tout de suite","Écrire d\u2019abord un plan de recherche détaillé"]}},
+ {styles:['V','A','K','R'],
+  ar:{t:"في مادة الحاسب وبرمجة المشاريع، أفهم منطق الكود بشكل أفضل عبر:", o:["مخططات تدفق (Flowcharts) توضح الخطوات","شرح شفهي مباشر من المعلم","تجربة الكود وتعديله ومشاهدة النتيجة فورًا","قراءة توثيق مكتوب للكود"]},
+  en:{t:"In computer science, I understand code logic better via:", o:["Flowcharts that illustrate the steps","Direct verbal explanation from the teacher","Trying and editing the code, seeing results instantly","Reading written code documentation"]},
+  fr:{t:"En informatique, je comprends mieux la logique du code via :", o:["Des organigrammes illustrant les étapes","L\u2019explication orale directe du professeur","Essayer et modifier le code, voir le résultat","Lire une documentation écrite du code"]}},
+ {styles:['V','A','K','R'],
+  ar:{t:"عندما أراجع مادة العلوم لتجربة معملية، أفضّل:", o:["مشاهدة رسم توضيحي لخطوات التجربة","الاستماع لشرح المعلم عن الاحتياطات والخطوات","إجراء التجربة عمليًا بنفسي في المعمل","قراءة دليل التجربة المكتوب كاملًا"]},
+  en:{t:"Reviewing for a lab experiment, I prefer:", o:["Watching a diagram of the experiment steps","Listening to the teacher explain precautions/steps","Actually doing the experiment myself in the lab","Reading the full written experiment guide"]},
+  fr:{t:"Pour réviser une expérience de labo, je préfère :", o:["Regarder un schéma des étapes","Écouter le professeur expliquer les précautions","Faire l\u2019expérience moi-même au labo","Lire le guide écrit complet"]}},
+ {styles:['V','A','K','R'],
+  ar:{t:"أفضل طريقة أراجع بها قواعد لغة أجنبية جديدة:", o:["جدول ملوّن يلخّص القاعدة بأمثلة","الاستماع لجمل صوتية تطبّق القاعدة","تمثيل مواقف حوارية تستخدم القاعدة","كتابة جمل خاصة بي تطبّق القاعدة"]},
+  en:{t:"My best way to review new foreign-language grammar:", o:["A colorful chart summarizing the rule with examples","Listening to audio sentences applying the rule","Acting out dialogues using the rule","Writing my own sentences applying the rule"]},
+  fr:{t:"Ma meilleure façon de réviser une règle de grammaire :", o:["Un tableau coloré résumant la règle avec exemples","Écouter des phrases audio appliquant la règle","Jouer des dialogues utilisant la règle","Écrire mes propres phrases avec la règle"]}}
+);
+QBANKS.secondary.push(
+ {styles:['V','A','K','R'],
+  ar:{t:"عند التحضير لاختبار قدرات أو تحصيلي، أفضّل التدرب عبر:", o:["تحليل رسوم بيانية ونماذج أسئلة مصوّرة","مناقشة استراتيجيات الحل مع زملاء بصوت عالٍ","حل أكبر عدد من النماذج التطبيقية بنفسي","قراءة تفسيرات مكتوبة مفصّلة لكل نوع سؤال"]},
+  en:{t:"Preparing for a standardized aptitude test, I prefer to practice via:", o:["Analyzing charts and illustrated sample questions","Discussing solving strategies aloud with peers","Solving as many practice sets as I can myself","Reading detailed written explanations per question type"]},
+  fr:{t:"Pour un test d\u2019aptitude standardisé, je préfère m\u2019entraîner via :", o:["Analyser des graphiques et exemples illustrés","Discuter des stratégies à voix haute avec des pairs","Résoudre moi-même un maximum d\u2019exercices","Lire des explications écrites détaillées"]}},
+ {styles:['V','A','K','R'],
+  ar:{t:"في مشروع تخرج جماعي يتطلب عرضًا نهائيًا، دوري المفضّل يكون في:", o:["تصميم الهوية البصرية والشرائح","التحدث والتقديم أمام لجنة التحكيم","تجهيز النموذج العملي أو التطبيق","كتابة التقرير النهائي والتوثيق الكامل"]},
+  en:{t:"In a group graduation project with a final presentation, my preferred role is:", o:["Designing the visual identity and slides","Speaking and presenting to the judging panel","Preparing the practical model or application","Writing the final report and full documentation"]},
+  fr:{t:"Dans un projet de fin d\u2019études avec présentation finale, mon rôle préféré :", o:["Concevoir l\u2019identité visuelle et les diapositives","Parler et présenter devant le jury","Préparer le modèle pratique ou l\u2019application","Rédiger le rapport final et la documentation"]}},
+ {styles:['V','A','K','R'],
+  ar:{t:"عند اختيار طريقة لتعلّم مهارة جديدة تمامًا (كالتصوير أو البرمجة) بمفردي:", o:["أتابع دروسًا مصوّرة خطوة بخطوة","أستمع لدورة صوتية أو بودكاست متخصص","أتعلّم بالتجربة المباشرة والخطأ والتصحيح","أقرأ كتابًا أو دليلًا شاملًا أولًا"]},
+  en:{t:"Learning a brand-new skill on my own (like photography or coding), I choose to:", o:["Follow step-by-step video tutorials","Listen to an audio course or specialized podcast","Learn by direct trial, error, and correction","Read a comprehensive book or guide first"]},
+  fr:{t:"Pour apprendre seul une toute nouvelle compétence, je choisis de :", o:["Suivre des tutoriels vidéo étape par étape","Écouter un cours audio ou podcast spécialisé","Apprendre par essai, erreur et correction","Lire d\u2019abord un livre ou guide complet"]}},
+ {styles:['V','A','K','R'],
+  ar:{t:"عند مراجعة مادة دسمة (كالكيمياء أو التاريخ) قبل اختبار نهائي مصيري:", o:["أحوّل كل فصل إلى خريطة ذهنية ملخّصة","أسجّل نفسي أشرح كل فصل وأستمع لاحقًا","أطبّق ما درسته على أسئلة تدريبية مكثفة","أعيد كتابة ملخصات شاملة لكل فصل"]},
+  en:{t:"Reviewing a heavy subject before a pivotal final exam, I:", o:["Turn each chapter into a summarized mind map","Record myself explaining each chapter and listen later","Apply what I studied to intensive practice questions","Rewrite comprehensive summaries for each chapter"]},
+  fr:{t:"Pour réviser une matière dense avant un examen décisif, je :", o:["Transforme chaque chapitre en carte mentale résumée","M\u2019enregistre en expliquant chaque chapitre","Applique mes révisions à des exercices intensifs","Réécris des résumés complets par chapitre"]}}
+);
+
+/* ============================================================
+   أسئلة إضافية — مقياس المهارات المعرفية (رفع العدد لكل فئة عمرية)
+   ============================================================ */
+COG_BANKS.young.push(
+ {cat:'L', correct:2, ar:{t:"مثلث، مثلث، مربع، مثلث، مثلث، ...ماذا بعد؟", o:["مثلث","دائرة","مربع","نجمة"]},
+  en:{t:"Triangle, triangle, square, triangle, triangle, ... what's next?", o:["Triangle","Circle","Square","Star"]},
+  fr:{t:"Triangle, triangle, carré, triangle, triangle, ... et après ?", o:["Triangle","Cercle","Carré","Étoile"]}},
+ {cat:'L', correct:1, ar:{t:"أي شكل لا ينتمي للمجموعة؟", o:["كلب","قطة","طاولة","أرنب"]},
+  en:{t:"Which one doesn't belong?", o:["Dog","Cat","Table","Rabbit"]},
+  fr:{t:"Lequel ne va pas avec les autres ?", o:["Chien","Chat","Table","Lapin"]}},
+ {cat:'L', correct:0, ar:{t:"١، ٢، ٣، ٤، ...ما هو التالي؟", o:["٥","٧","٦","٤"]},
+  en:{t:"1, 2, 3, 4, ... what comes next?", o:["5","7","6","4"]},
+  fr:{t:"1, 2, 3, 4, ... quel est le suivant ?", o:["5","7","6","4"]}},
+ {cat:'N', correct:2, ar:{t:"عكس كلمة \"فوق\":", o:["يمين","بعيد","تحت","قريب"]},
+  en:{t:"Opposite of \"up\":", o:["Right","Far","Down","Near"]},
+  fr:{t:"Le contraire de « en haut » :", o:["Droite","Loin","En bas","Près"]}},
+ {cat:'N', correct:2, ar:{t:"٤ - ١ = ؟", o:["٤","٥","٣","٢"]},
+  en:{t:"4 - 1 = ?", o:["4","5","3","2"]},
+  fr:{t:"4 - 1 = ?", o:["4","5","3","2"]}},
+ {cat:'N', correct:2, ar:{t:"أي من هذه حيوان؟", o:["طاولة","كتاب","قطة","قلم"]},
+  en:{t:"Which of these is an animal?", o:["Table","Book","Cat","Pen"]},
+  fr:{t:"Lequel est un animal ?", o:["Table","Livre","Chat","Stylo"]}}
+);
+COG_BANKS.middle.push(
+ {cat:'L', correct:2, ar:{t:"٣، ٦، ١٢، ٢٤، ...ما هو التالي؟ (×٢ في كل مرة)", o:["٣٦","٤٠","٤٨","٣٠"]},
+  en:{t:"3, 6, 12, 24, ... what's next? (×2 each time)", o:["36","40","48","30"]},
+  fr:{t:"3, 6, 12, 24, ... suivant ? (×2 à chaque fois)", o:["36","40","48","30"]}},
+ {cat:'L', correct:1, ar:{t:"سمك : ماء :: طائر : ؟", o:["عش","هواء","ريش","شجرة"]},
+  en:{t:"Fish : water :: bird : ?", o:["Nest","Air","Feather","Tree"]},
+  fr:{t:"Poisson : eau :: oiseau : ?", o:["Nid","Air","Plume","Arbre"]}},
+ {cat:'L', correct:2, ar:{t:"إذا كانت جميع القطط حيوانات أليفة شائعة، وبعض الحيوانات الأليفة لها فراء، فإن:", o:["كل الحيوانات لها فراء","القطط ليس لها فراء","لا يلزم أن كل الحيوانات الأليفة لها فراء","كل الحيوانات الأليفة قطط"]},
+  en:{t:"If all cats are common pets, and some pets have fur, then:", o:["All animals have fur","Cats don't have fur","Not all pets necessarily have fur","All pets are cats"]},
+  fr:{t:"Si tous les chats sont des animaux domestiques, et certains ont de la fourrure, alors :", o:["Tous les animaux ont de la fourrure","Les chats n\u2019ont pas de fourrure","Tous les animaux domestiques n\u2019ont pas forcément de fourrure","Tous les animaux domestiques sont des chats"]}},
+ {cat:'N', correct:2, ar:{t:"عكس كلمة \"كريم\":", o:["لطيف","شجاع","بخيل","صادق"]},
+  en:{t:"Opposite of \"generous\":", o:["Kind","Brave","Stingy","Honest"]},
+  fr:{t:"Le contraire de « généreux » :", o:["Gentil","Courageux","Avare","Honnête"]}},
+ {cat:'N', correct:2, ar:{t:"٧ × ٦ = ؟", o:["٣٦","٤٨","٤٢","٤٠"]},
+  en:{t:"7 × 6 = ?", o:["36","48","42","40"]},
+  fr:{t:"7 × 6 = ?", o:["36","48","42","40"]}},
+ {cat:'N', correct:2, ar:{t:"مرادف كلمة \"جميل\":", o:["كبير","بعيد","بديع","سريع"]},
+  en:{t:"Synonym of \"beautiful\":", o:["Big","Far","Lovely","Fast"]},
+  fr:{t:"Synonyme de « beau » :", o:["Grand","Loin","Ravissant","Rapide"]}}
+);
+COG_BANKS.older.push(
+ {cat:'L', correct:2, ar:{t:"١، ١، ٢، ٣، ٥، ٨، ...ما هو التالي؟ (كل رقم = مجموع السابقين)", o:["١٠","١١","١٣","١٥"]},
+  en:{t:"1, 1, 2, 3, 5, 8, ... what's next? (each = sum of prior two)", o:["10","11","13","15"]},
+  fr:{t:"1, 1, 2, 3, 5, 8, ... suivant ? (somme des deux précédents)", o:["10","11","13","15"]}},
+ {cat:'L', correct:2, ar:{t:"طبيب : مستشفى :: قاضٍ : ؟", o:["سجن","شرطة","محكمة","قانون"]},
+  en:{t:"Doctor : hospital :: judge : ?", o:["Prison","Police","Courtroom","Law"]},
+  fr:{t:"Médecin : hôpital :: juge : ?", o:["Prison","Police","Tribunal","Loi"]}},
+ {cat:'L', correct:1, ar:{t:"إذا كان بعض الطلاب مجتهدين، وكل المجتهدين ينجحون، فإن:", o:["كل الطلاب ينجحون","بعض الطلاب ينجحون","لا أحد ينجح","كل الطلاب مجتهدون"]},
+  en:{t:"If some students are diligent, and all diligent students succeed, then:", o:["All students succeed","Some students succeed","No one succeeds","All students are diligent"]},
+  fr:{t:"Si certains élèves sont assidus, et tous les assidus réussissent, alors :", o:["Tous les élèves réussissent","Certains élèves réussissent","Personne ne réussit","Tous les élèves sont assidus"]}},
+ {cat:'N', correct:2, ar:{t:"عكس كلمة \"وفرة\":", o:["زيادة","كثرة","ندرة","قوة"]},
+  en:{t:"Opposite of \"abundance\":", o:["Increase","Plenty","Scarcity","Strength"]},
+  fr:{t:"Le contraire d\u2019« abondance » :", o:["Augmentation","Plénitude","Rareté","Force"]}},
+ {cat:'N', correct:1, ar:{t:"٢٥٪ من ٣٢٠ = ؟", o:["٦٤","٨٠","٤٠","١٠٠"]},
+  en:{t:"25% of 320 = ?", o:["64","80","40","100"]},
+  fr:{t:"25 % de 320 = ?", o:["64","80","40","100"]}},
+ {cat:'N', correct:2, ar:{t:"مرادف كلمة \"صرامة\":", o:["مرونة","لطف","حزم","تردد"]},
+  en:{t:"Synonym of \"strictness\":", o:["Flexibility","Kindness","Firmness","Hesitation"]},
+  fr:{t:"Synonyme de « rigueur » :", o:["Flexibilité","Gentillesse","Fermeté","Hésitation"]}}
+);
+</script>
+<script>
+/* ============================================================
    حالة التطبيق ومنطق التشغيل
    ============================================================ */
 let state = { division:null, branch:null, gradeKey:null, bankKey:null, section:null, qIndex:0, answers:[], student:{} };
