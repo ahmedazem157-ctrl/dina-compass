@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" id="htmlRoot">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>بوصلة دينا للتعلّم | Dina Learning Compass</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+:root{
+  --navy:#082B5A; --blue:#005499; --cyan:#3AB1DB; --gold:#C99A3C;
+  --cream:#F6F9FC; --ink:#0B1F33; --line:#DCE6F0;
+  --v-color:#3AB1DB; --a-color:#C99A3C; --k-color:#2E9E6B; --r-color:#8B5FBF;
+  --radius:20px; --shadow:0 18px 40px -18px rgba(8,43,90,.35);
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  font-family:'Cairo',Tajawal,sans-serif;
+  background:
+    radial-gradient(1200px 600px at 88% -8%, rgba(58,177,219,.16), transparent 60%),
+    radial-gradient(900px 500px at -8% 108%, rgba(201,154,60,.12), transparent 60%),
+    var(--cream);
+  color:var(--ink); min-height:100vh; overflow-x:hidden;
+}
+.app{max-width:940px;margin:0 auto;padding:22px 16px 60px; position:relative; z-index:1;}
+
+.pinwheel{position:fixed;pointer-events:none;opacity:.06;z-index:0;}
+.pinwheel svg{width:100%;height:100%;}
+.pw1{width:260px;height:260px;top:-60px;inset-inline-end:-60px;animation:spin 60s linear infinite;}
+.pw2{width:180px;height:180px;bottom:-40px;inset-inline-start:-40px;animation:spin 50s linear infinite reverse;}
+@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes fadeSlideIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.screen-enter{animation:fadeSlideIn .45s ease both;}
+.sparkle{opacity:.8;font-size:11px;letter-spacing:2px;}
+
+/* ===== Header ===== */
+.topbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  background:linear-gradient(120deg,var(--navy),var(--blue) 75%);color:#fff;border-radius:var(--radius);
+  padding:18px 20px;box-shadow:var(--shadow);position:relative;overflow:hidden;}
+.topbar::after{content:"";position:absolute;inset:0;
+  background:radial-gradient(180px 180px at 92% -30%, rgba(58,177,219,.5), transparent 70%);pointer-events:none;}
+.logo-badge{width:58px;height:58px;border-radius:16px;background:#fff;flex:none;
+  display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(0,0,0,.18);overflow:hidden;}
+.logo-badge img{width:78%;height:78%;object-fit:contain;}
+.topbar h1{margin:0;font-size:19px;font-weight:800;}
+.topbar .tagline{margin:1px 0 0;font-size:11px;font-weight:700;opacity:.9;}
+.topbar p{margin:2px 0 0;font-size:12px;opacity:.85;font-weight:500;}
+.header-actions{margin-inline-start:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.lang-toggle,.mode-toggle{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.35);color:#fff;
+  border-radius:999px;padding:7px 13px;font-family:inherit;font-weight:800;font-size:11.5px;cursor:pointer;}
+.lang-toggle:hover,.mode-toggle:hover{background:rgba(255,255,255,.26);}
+.lang-toggle.active-lang{background:#fff;color:var(--navy);}
+
+/* ===== progress ===== */
+.progress-wrap{display:flex;align-items:center;gap:14px;margin:18px 0;}
+.ring-wrap{width:48px;height:48px;position:relative;flex:none;}
+.ring-wrap svg{width:100%;height:100%;transform:rotate(-90deg);}
+.ring-bg{fill:none;stroke:#E3EDF6;stroke-width:4;}
+.ring-fg{fill:none;stroke:var(--cyan);stroke-width:4;stroke-linecap:round;transition:stroke-dashoffset .4s ease;}
+.progress-track{flex:1;height:10px;background:#E3EDF6;border-radius:999px;overflow:hidden;}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--cyan),var(--blue));border-radius:999px;transition:width .4s ease;}
+.progress-label{font-size:12px;color:var(--blue);font-weight:700;white-space:nowrap;}
+
+/* ===== Cards ===== */
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);margin-top:18px;}
+.hidden{display:none !important;}
+.section-eyebrow{font-size:12px;font-weight:800;color:var(--blue);letter-spacing:.3px;}
+.section-title{margin:4px 0 2px;color:var(--navy);font-size:18px;font-weight:800;}
+.section-sub{margin:0 0 6px;color:#6B7C93;font-size:12.5px;}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;}
+@media(max-width:620px){.grid3{grid-template-columns:1fr 1fr;}}
+
+label{display:block;font-size:12.5px;font-weight:700;color:var(--navy);margin:12px 0 6px;}
+input[type=text],input[type=tel],select{width:100%;padding:11px 13px;border:1.5px solid var(--line);border-radius:10px;
+  font-family:inherit;font-size:14px;background:#fbfdff;color:var(--ink);appearance:none;-webkit-appearance:none;}
+select{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='9'><path d='M1 1l6 6 6-6' stroke='%23005499' stroke-width='2' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+  background-repeat:no-repeat;background-position:14px center;padding-inline-start:34px;}
+html[dir="ltr"] select{background-position:right 14px center;}
+input:focus,select:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 3px rgba(58,177,219,.15);}
+.hint{font-size:11px;color:#7A8CA3;margin-top:5px;line-height:1.7;}
+.hint b{color:var(--blue);}
+
+.btn{border:none;border-radius:12px;padding:13px 20px;font-family:inherit;font-weight:800;
+  font-size:14px;cursor:pointer;transition:.15s;display:inline-flex;align-items:center;gap:8px;justify-content:center;}
+.btn-primary{background:linear-gradient(120deg,var(--blue),var(--navy));color:#fff;box-shadow:0 10px 20px -8px rgba(0,84,153,.5);}
+.btn-primary:hover{filter:brightness(1.08);transform:translateY(-1px);}
+.btn-primary:disabled{opacity:.4;cursor:not-allowed;transform:none;}
+.btn-outline{background:#fff;border:1.5px solid var(--line);color:var(--navy);}
+.btn-outline:hover{border-color:var(--blue);}
+.btn-gold{background:linear-gradient(120deg,var(--gold),#a97e28);color:#fff;}
+.btn-wa{background:#25D366;color:#fff;animation:pulse 2.4s ease infinite;}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(37,211,102,.35)}50%{box-shadow:0 0 0 8px rgba(37,211,102,0)}}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;}
+
+.modecards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px;}
+@media(max-width:620px){.modecards{grid-template-columns:1fr;}}
+.modecard{border:2px solid var(--line);border-radius:16px;padding:16px;cursor:pointer;transition:.15s;background:#fff;}
+.modecard:hover{border-color:var(--cyan);transform:translateY(-2px);}
+.modecard.active{border-color:var(--blue);background:linear-gradient(180deg,#EFF6FC,#fff);}
+.modecard .ic{font-size:26px;}
+.modecard b{display:block;color:var(--navy);font-size:14.5px;margin-top:4px;}
+.modecard span{display:block;color:#6B7C93;font-size:12px;margin-top:2px;}
+
+/* ===== Quiz ===== */
+.qmeta{font-size:12px;color:var(--blue);font-weight:700;margin-bottom:6px;}
+.qtext{font-size:19px;font-weight:800;color:var(--navy);line-height:1.6;margin-bottom:16px;}
+.options{display:grid;gap:10px;}
+.option{border:1.6px solid var(--line);border-radius:12px;padding:14px 16px;cursor:pointer;
+  font-size:14.5px;font-weight:600;transition:.15s;display:flex;align-items:center;gap:10px;}
+.option:hover{border-color:var(--cyan);background:#F5FBFE;}
+.option.selected{border-color:var(--blue);background:linear-gradient(90deg,#EAF4FB,#fff);box-shadow:0 4px 12px -6px rgba(0,84,153,.4);}
+.option .dot{width:11px;height:11px;border-radius:50%;flex:none;border:2px solid var(--line);transition:.15s;}
+.option.selected .dot{background:var(--blue);border-color:var(--blue);transform:scale(1.15);}
+.navrow{display:flex;justify-content:space-between;margin-top:20px;gap:10px;}
+
+/* ===== Result ===== */
+.result-head{text-align:center;}
+.result-head h2{margin:6px 0 2px;font-size:22px;color:var(--navy);}
+.result-head p{margin:0;color:#6B7C93;font-size:13px;}
+.print-header{display:none;}
+.compass-big{width:240px;height:240px;margin:18px auto 6px;position:relative;}
+.compass-big svg{width:100%;height:100%;}
+.needle{transform-origin:120px 120px;transition:transform 1.2s cubic-bezier(.2,.9,.25,1);}
+.dominant-badge{display:inline-flex;align-items:center;gap:8px;margin:10px auto 0;padding:9px 20px;
+  border-radius:999px;font-weight:800;font-size:13.5px;color:#fff;box-shadow:0 8px 18px -8px rgba(0,0,0,.35);}
+.bars{margin-top:22px;display:grid;gap:12px;}
+.barrow{display:grid;grid-template-columns:110px 1fr 46px;align-items:center;gap:10px;font-size:13px;font-weight:700;}
+.barrow .track{height:12px;background:#EEF3F8;border-radius:999px;overflow:hidden;}
+.barrow .fill{height:100%;border-radius:999px;width:0;transition:width 1s ease;}
+
+.tabs{display:flex;gap:8px;margin-top:22px;border-bottom:1.5px solid var(--line);flex-wrap:wrap;}
+.tab{padding:9px 16px;font-size:13px;font-weight:700;color:#7A8CA3;cursor:pointer;border-bottom:3px solid transparent;}
+.tab.active{color:var(--navy);border-color:var(--blue);}
+.tabpanel{display:none;padding-top:16px;font-size:14px;line-height:2;color:var(--ink);}
+.tabpanel.active{display:block;animation:fadeSlideIn .3s ease both;}
+.tabpanel ul{margin:0;padding-inline-start:20px;}
+.tabpanel li{margin-bottom:6px;}
+.tabpanel h4{margin:14px 0 6px;color:var(--navy);font-size:14px;}
+
+.status{font-size:12px;border-radius:10px;padding:9px 12px;margin-top:14px;display:flex;align-items:center;gap:8px;}
+.status.ok{background:#E7F7EE;color:#1F7A46;}
+.status.pending{background:#FFF6E5;color:#9A6A00;}
+.status.err{background:#FDECEC;color:#B23131;}
+
+.confetti-dot{position:absolute;border-radius:50%;opacity:0;animation:pop .9s ease forwards;}
+@keyframes pop{0%{opacity:0;transform:translateY(0) scale(.4)}20%{opacity:1}100%{opacity:0;transform:translateY(-60px) scale(1)}}
+
+.footer-note{text-align:center;font-size:11.5px;color:#93A4B8;margin-top:26px;}
+.disclaimer{font-size:11px;color:#8a6d00;background:#FFF8E8;border:1px solid #F1DFA6;border-radius:10px;padding:10px 12px;margin-top:14px;line-height:1.8;}
+
+@media print{
+  body{background:#fff !important;}
+  .pinwheel,.topbar,.actions,.navrow,.tabs,.no-print,.progress-wrap{display:none !important;}
+  .tabpanel{display:block !important;}
+  .app{max-width:100%;padding:0;}
+  .card{box-shadow:none;border:none;padding:0;margin-top:0;}
+  .print-header{display:flex;align-items:center;gap:14px;border-bottom:4px solid var(--navy);padding-bottom:14px;margin-bottom:18px;}
+  .print-header img{width:56px;height:56px;object-fit:contain;}
+  .print-header .pt{font-size:18px;font-weight:800;color:var(--navy);}
+  .print-header .ps{font-size:11px;color:var(--blue);font-weight:700;}
+  .compass-big{width:190px;height:190px;}
+  .dominant-badge{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  .barrow .fill{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  .tabpanel h4{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  .print-footer{display:block !important;margin-top:26px;border-top:2px solid var(--line);padding-top:10px;font-size:10.5px;color:#8aa;text-align:center;}
+}
+.print-footer{display:none;}
+</style>
+</head>
+<body>
+<div class="pinwheel pw1"><svg viewBox="0 0 100 100"><g fill="#005499"><path d="M50 50 L50 5 A45 45 0 0 1 90 30 Z"/><path d="M50 50 L90 30 A45 45 0 0 1 90 70 Z" fill="#3AB1DB"/><path d="M50 50 L90 70 A45 45 0 0 1 50 95 Z" fill="#082B5A"/><path d="M50 50 L50 95 A45 45 0 0 1 10 70 Z" fill="#C99A3C"/></g></svg></div>
+<div class="pinwheel pw2"><svg viewBox="0 0 100 100"><g fill="#3AB1DB"><path d="M50 50 L50 5 A45 45 0 0 1 90 30 Z"/><path d="M50 50 L90 30 A45 45 0 0 1 90 70 Z" fill="#082B5A"/><path d="M50 50 L90 70 A45 45 0 0 1 50 95 Z" fill="#005499"/><path d="M50 50 L50 95 A45 45 0 0 1 10 70 Z" fill="#C99A3C"/></g></svg></div>
+
+<div class="app">
+  <div class="topbar">
+    <div class="logo-badge"><img id="logoImg" src="" alt="Dina Schools"></div>
+    <div>
+      <div class="sparkle">✦ ✦ ✧</div>
+      <h1 id="tTitle">بوصلة دينا للتعلّم</h1>
+      <p class="tagline" id="tTagline">أكثر من تعليم 💙</p>
+    </div>
+    <div class="header-actions no-print">
+      <button class="lang-toggle" data-lang="ar" id="langAr">AR</button>
+      <button class="lang-toggle" data-lang="en" id="langEn">EN</button>
+      <button class="lang-toggle" data-lang="fr" id="langFr">FR</button>
+    </div>
+  </div>
+
+  <div class="progress-wrap no-print hidden" id="progressWrap">
+    <div class="ring-wrap"><svg viewBox="0 0 48 48">
+      <circle class="ring-bg" cx="24" cy="24" r="20"/>
+      <circle class="ring-fg" id="ringFg" cx="24" cy="24" r="20" stroke-dasharray="125.6" stroke-dashoffset="125.6"/>
+    </svg></div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+    <div class="progress-label" id="progressLabel">0 / 0</div>
+  </div>
+
+  <!-- ===================== SCREEN 0: اختيار نوع المقياس ===================== -->
+  <div class="card" id="screenMode">
+    <div class="section-eyebrow" id="tModeEyebrow">ابدأ</div>
+    <div class="section-title" id="tModeTitle">اختر نوع المقياس</div>
+    <div class="modecards">
+      <div class="modecard active" id="modeCompassCard">
+        <div class="ic">🧭</div><b id="tModeCompassName">بوصلة أنماط التعلّم</b>
+        <span id="tModeCompassDesc">يحدد الأسلوب الأنسب لتعلّم الطالب (بصري/سمعي/حركي/قرائي)</span>
+      </div>
+      <div class="modecard" id="modeCognitiveCard">
+        <div class="ic">🧩</div><b id="tModeCogName">مقياس المهارات المعرفية</b>
+        <span id="tModeCogDesc">تمارين تفكير واستدلال وذاكرة — لأغراض الإثراء والتعرف على نقاط القوة فقط</span>
+      </div>
+    </div>
+    <div class="actions"><button class="btn btn-primary" id="modeContinueBtn">متابعة ⟵</button></div>
+  </div>
+
+  <!-- ===================== SCREEN 1 ===================== -->
+  <div class="card hidden" id="screenIntro">
+    <div class="section-eyebrow" id="tStep1">الخطوة ١</div>
+    <div class="section-title" id="tStep1Title">بيانات المدرسة والطالب</div>
+    <p class="section-sub" id="tStep1Sub">اختر القسم والفرع والصف الدراسي</p>
+
+    <div class="grid2">
+      <div><label id="lblDivision">القسم</label><select id="division"></select></div>
+      <div><label id="lblBranch">الفرع</label><select id="branch"></select></div>
+    </div>
+    <div class="grid2">
+      <div><label id="lblGrade">الصف</label><select id="gradeSel"></select></div>
+      <div><label id="lblSection">الفصل</label><select id="sectionSel"></select></div>
+    </div>
+
+    <div style="margin-top:18px;border-top:1.5px solid var(--line);padding-top:16px">
+      <div class="section-eyebrow" id="tStep2">الخطوة ٢</div>
+      <div class="section-title" id="tStep2Title" style="font-size:16px">بيانات الطالب وولي الأمر</div>
+      <div class="grid2">
+        <div><label id="lblStudentName">اسم الطالب</label><input type="text" id="studentName" maxlength="60"></div>
+        <div><label id="lblParentName">اسم ولي الأمر</label><input type="text" id="parentName" maxlength="60"></div>
+      </div>
+      <label id="lblParentPhone">جوال ولي الأمر (واتساب)</label>
+      <input type="tel" id="parentPhone" inputmode="numeric" maxlength="15" placeholder="9665XXXXXXXX">
+      <div class="hint" id="phoneHint"></div>
+    </div>
+    <div class="actions">
+      <button class="btn btn-outline" id="backToModeBtn">‹</button>
+      <button class="btn btn-primary" id="startBtn" disabled>ابدأ الاختبار ⟵</button>
+    </div>
+  </div>
+
+  <!-- ===================== SCREEN 2 ===================== -->
+  <div class="card hidden" id="screenQuiz">
+    <div class="qmeta" id="qMeta"></div>
+    <div class="qtext" id="qText"></div>
+    <div class="options" id="qOptions"></div>
+    <div class="navrow">
+      <button class="btn btn-outline" id="prevBtn">السابق</button>
+      <button class="btn btn-primary" id="nextBtn" disabled>التالي</button>
+    </div>
+  </div>
+
+  <!-- ===================== SCREEN 3 ===================== -->
+  <div class="card hidden" id="screenResult">
+    <div id="resultExportArea" style="position:relative">
+      <div class="print-header">
+        <img id="logoImgPrint" src="" alt="">
+        <div><div class="pt" id="printHTitle">بوصلة دينا للتعلّم</div><div class="ps" id="printHSub">تقرير نتيجة الطالب لولي الأمر</div></div>
+      </div>
+      <div class="result-head">
+        <div class="section-eyebrow" id="tResultEyebrow">نتيجة بوصلة دينا للتعلّم</div>
+        <h2 id="resName">—</h2>
+        <p id="resMeta">—</p>
+      </div>
+
+      <div class="compass-big" id="compassBigWrap">
+        <svg viewBox="0 0 240 240">
+          <circle cx="120" cy="120" r="105" fill="#fff" stroke="#DCE6F0" stroke-width="2"/>
+          <circle cx="120" cy="120" r="76" fill="none" stroke="#EEF3F8" stroke-width="1"/>
+          <text id="lblV" x="120" y="22" text-anchor="middle" font-size="12" font-weight="800" fill="#3AB1DB">بصري</text>
+          <text id="lblA" x="218" y="124" text-anchor="middle" font-size="12" font-weight="800" fill="#C99A3C">سمعي</text>
+          <text id="lblK" x="120" y="230" text-anchor="middle" font-size="12" font-weight="800" fill="#2E9E6B">حركي</text>
+          <text id="lblR" x="22" y="124" text-anchor="middle" font-size="12" font-weight="800" fill="#8B5FBF">قرائي</text>
+          <g class="needle" id="bigNeedle">
+            <path d="M120 36 L129 120 L120 204 L111 120 Z" fill="#082B5A" opacity="0.9"/>
+            <circle cx="120" cy="120" r="9" fill="#082B5A"/>
+          </g>
+        </svg>
+      </div>
+      <div style="text-align:center"><span class="dominant-badge" id="domBadge">—</span></div>
+      <div class="bars" id="bars"></div>
+      <div class="disclaimer hidden" id="cogDisclaimer"></div>
+    </div>
+
+    <div class="tabs no-print">
+      <div class="tab active" data-tab="parent" id="tabParent">لولي الأمر</div>
+      <div class="tab" data-tab="study" id="tabStudy">أسلوب المذاكرة الأمثل</div>
+    </div>
+    <div class="tabpanel active" id="panel-parent"></div>
+    <div class="tabpanel" id="panel-study"></div>
+    <div class="print-footer" id="printFooter"></div>
+
+    <div class="actions no-print">
+      <button class="btn btn-gold" id="saveBtn">💾 <span id="tSave">حفظ النتيجة في قاعدة البيانات</span></button>
+      <button class="btn btn-wa" id="waBtn">📱 <span id="tWa">إرسال ملخص واتساب لولي الأمر</span></button>
+      <button class="btn btn-outline" id="imgBtn">⬇️ <span id="tImg">حفظ كصورة</span></button>
+      <button class="btn btn-outline" id="printBtn">🖨️ <span id="tPrint">طباعة التقرير</span></button>
+      <button class="btn btn-outline" id="restartBtn"><span id="tRestart">اختبار جديد</span></button>
+    </div>
+    <div class="status pending hidden no-print" id="syncStatus"></div>
+  </div>
+
+  <div class="footer-note" id="tFooter">بوصلة دينا للتعلّم — أداة داخلية لمدارس دينا · جميع المراحل من رياض الأطفال إلى الثانوي</div>
+</div>
+<script>
+const LOGO_DATA_URI = "data:image/webp;base64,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";
+document.getElementById('logoImg').src = LOGO_DATA_URI;
+document.getElementById('logoImgPrint').src = LOGO_DATA_URI;
+
+/* أمان أساسي: رمز مشترك يُرسل مع كل حفظ للتحقق من مصدر الطلب من طرف الخادم (Code.gs) */
+const CONFIG = {
+  SCRIPT_URL: "https://script.google.com/macros/s/AKfycbxq1x2jd_hn-je46du_OgUPW3D4XnYmBriF-lDc3FVM9IjdY9urCIPsjmfZOKl6_FMT9A/exec",
+  APP_TOKEN: "sakkdundddoosdsdadapkpsqppqeqwqwpowpopoqwpqaldkalxcbxvmvvbmbvbvjhj"
+};
+
+let currentLang = 'ar';
+let currentMode = 'compass'; // compass | cognitive
+
+const DIVISIONS = [
+  { key:'ahli_national', ar:'الأهلي (المنهج الوطني)', en:'Ahlia (National Curriculum)', fr:'Ahlia (Programme national)' },
+  { key:'intl_american', ar:'العالمي (الأمريكي)', en:'International (American)', fr:'International (Américain)' },
+  { key:'intl_french', ar:'العالمي (الفرنسي)', en:'International (French)', fr:'International (Français)' }
+];
+const BRANCHES = [
+  { key:'jeddah', ar:'فرع جدة', en:'Jeddah Branch', fr:'Antenne de Djeddah' },
+  { key:'riyadh', ar:'فرع الرياض', en:'Riyadh Branch', fr:'Antenne de Riyad' },
+  { key:'aflaj', ar:'فرع الأفلاج', en:'Al-Aflaj Branch', fr:'Antenne d\u2019Al-Aflaj' }
+];
+
+const STAGES_UI = [
+  { key:'kg', ar:'رياض الأطفال', en:'Kindergarten', fr:'Maternelle', bank:'kg', grades:[
+    {key:'kg1', ar:'تمهيدي (KG1)', en:'KG1', fr:'PS (KG1)'},
+    {key:'kg2', ar:'روضة أولى (KG2)', en:'KG2', fr:'MS (KG2)'},
+    {key:'kg3', ar:'روضة ثانية (KG3)', en:'KG3', fr:'GS (KG3)'} ]},
+  { key:'primary', ar:'المرحلة الابتدائية', en:'Primary', fr:'Primaire', grades:[
+    {key:'g1', ar:'الأول الابتدائي', en:'Grade 1', fr:'CP (1re primaire)', bank:'primaryLower'},
+    {key:'g2', ar:'الثاني الابتدائي', en:'Grade 2', fr:'CE1 (2e primaire)', bank:'primaryLower'},
+    {key:'g3', ar:'الثالث الابتدائي', en:'Grade 3', fr:'CE2 (3e primaire)', bank:'primaryLower'},
+    {key:'g4', ar:'الرابع الابتدائي', en:'Grade 4', fr:'CM1 (4e primaire)', bank:'primaryUpper'},
+    {key:'g5', ar:'الخامس الابتدائي', en:'Grade 5', fr:'CM2 (5e primaire)', bank:'primaryUpper'},
+    {key:'g6', ar:'السادس الابتدائي', en:'Grade 6', fr:'6e primaire', bank:'primaryUpper'} ]},
+  { key:'intermediate', ar:'المرحلة المتوسطة', en:'Intermediate', fr:'Collège', bank:'intermediate', grades:[
+    {key:'g7', ar:'الأول المتوسط', en:'Grade 7', fr:'1re collège'},
+    {key:'g8', ar:'الثاني المتوسط', en:'Grade 8', fr:'2e collège'},
+    {key:'g9', ar:'الثالث المتوسط', en:'Grade 9', fr:'3e collège'} ]},
+  { key:'secondary', ar:'المرحلة الثانوية', en:'Secondary', fr:'Lycée', bank:'secondary', grades:[
+    {key:'g10', ar:'الأول الثانوي', en:'Grade 10', fr:'1re lycée'},
+    {key:'g11', ar:'الثاني الثانوي', en:'Grade 11', fr:'2e lycée'},
+    {key:'g12', ar:'الثالث الثانوي', en:'Grade 12', fr:'3e lycée (Terminale)'} ]}
+];
+const SECTIONS = [
+  {key:'a', ar:'أ', en:'A', fr:'A'}, {key:'b', ar:'ب', en:'B', fr:'B'}, {key:'c', ar:'ج', en:'C', fr:'C'},
+  {key:'d', ar:'د', en:'D', fr:'D'}, {key:'e', ar:'هـ', en:'E', fr:'E'}
+];
+
+// قائمة صفوف مسطّحة (تُستخدم مباشرة في القائمة المنسدلة بدل قائمتين متتاليتين)
+const FLAT_GRADES = [];
+STAGES_UI.forEach(stage=>{ stage.grades.forEach(g=>{ FLAT_GRADES.push({ ...g, stageKey: stage.key, bank: g.bank || stage.bank }); }); });
+
+function getGradeObj(gradeKey){ return FLAT_GRADES.find(g=>g.key===gradeKey); }
+
+const I18N = {
+  ar:{ dir:'rtl', title:'بوصلة دينا للتعلّم', tagline:'أكثر من تعليم 💙',
+    modeEyebrow:'ابدأ', modeTitle:'اختر نوع المقياس',
+    modeCompassName:'بوصلة أنماط التعلّم', modeCompassDesc:'يحدد الأسلوب الأنسب لتعلّم الطالب (بصري/سمعي/حركي/قرائي)',
+    modeCogName:'مقياس المهارات المعرفية', modeCogDesc:'تمارين تفكير واستدلال وذاكرة — لأغراض الإثراء والتعرف على نقاط القوة فقط',
+    modeContinue:'متابعة ⟵',
+    step1:'الخطوة ١', step1Title:'بيانات المدرسة والطالب', step1Sub:'اختر القسم والفرع والصف الدراسي',
+    step2:'الخطوة ٢', step2Title:'بيانات الطالب وولي الأمر',
+    division:'القسم', branch:'الفرع', grade:'الصف', section:'الفصل',
+    studentName:'اسم الطالب', studentNamePh:'مثال: سلمان أحمد', parentName:'اسم ولي الأمر', parentNamePh:'مثال: أحمد عبدالعزيم',
+    parentPhone:'جوال ولي الأمر (واتساب)', phoneHint:'يُكتب الرقم بصيغة واتساب الدولية: <b>رمز الدولة + الرقم بدون صفر وبدون علامة +</b> — مثال: 966501234567',
+    startBtn:'ابدأ الاختبار ⟵', prev:'السابق', next:'التالي', questionOf:(n,t,label)=>`سؤال ${n} من ${t} — ${label}`,
+    finish:'عرض النتيجة ✓',
+    resultEyebrow:'نتيجة بوصلة دينا للتعلّم', resultEyebrowCog:'نتيجة مقياس المهارات المعرفية',
+    printSub:'تقرير نتيجة الطالب لولي الأمر',
+    save:'حفظ النتيجة في قاعدة البيانات', wa:'إرسال ملخص واتساب لولي الأمر',
+    img:'حفظ كصورة', print:'طباعة التقرير', restart:'اختبار جديد',
+    tabParent:'لولي الأمر', tabStudy:'أسلوب المذاكرة الأمثل',
+    footer:'بوصلة دينا للتعلّم — أداة داخلية لمدارس دينا · جميع المراحل من رياض الأطفال إلى الثانوي',
+    dominantBadge:(dom,pd,sec,ps)=>`النمط الأبرز: ${dom} (${pd}%) — والثانوي: ${sec} (${ps}%)`,
+    cogBadge:(area,p)=>`أبرز نقاط القوة: ${area} (${p}%)`,
+    savingLocal:'جارٍ الحفظ في قاعدة البيانات...', savedLocalOnly:'تم الحفظ محليًا فقط — لم يُضبط رابط قاعدة البيانات بعد.',
+    savedOk:'✓ تم إرسال النتيجة إلى قاعدة البيانات بنجاح.', savedErr:'تعذّر الاتصال بقاعدة البيانات، تم حفظ نسخة محلية.',
+    savedDuplicate:'تم رصد إرسال مطابق قبل قليل لنفس الطالب — لم تُضَف نتيجة مكرّرة (النسخة المحلية محفوظة).',
+    waMsgIntro:(pn)=>`مرحبًا ${pn||'ولي الأمر'} 🌟`, waMsgResult:(s)=>`هذه نتيجتك مع بوصلة دينا للطالب/ة ${s}:`,
+    waDominant:'الأبرز', waSecondary:'الثانوي', waTip:'نصيحة سريعة', waFooter:(b)=>`مدارس دينا — ${b} 🏫`,
+    cogDisclaimer:'⚠️ هذا المقياس أداة إثرائية غير تشخيصية، ولا يقيس معدل الذكاء (IQ) ولا يغني عن تقييم نفسي تربوي متخصص لدى مختص مرخّص عند الحاجة.'
+  },
+  en:{ dir:'ltr', title:'Dina Learning Compass', tagline:'More than education 💙',
+    modeEyebrow:'Start', modeTitle:'Choose an assessment type',
+    modeCompassName:'Learning Style Compass', modeCompassDesc:'Identifies the best-fit learning style (Visual/Auditory/Kinesthetic/Reading)',
+    modeCogName:'Cognitive Skills Practice', modeCogDesc:'Reasoning, memory and pattern exercises — for enrichment and strength awareness only',
+    modeContinue:'Continue ⟵',
+    step1:'Step 1', step1Title:'School & Student Details', step1Sub:'Choose the division, branch and grade',
+    step2:'Step 2', step2Title:'Student & Parent Information',
+    division:'Division', branch:'Branch', grade:'Grade', section:'Section',
+    studentName:'Student Name', studentNamePh:'e.g. Salman Ahmed', parentName:'Parent Name', parentNamePh:'e.g. Ahmed Abdelazem',
+    parentPhone:'Parent WhatsApp Number', phoneHint:'Use WhatsApp international format: <b>country code + number, no leading zero, no + sign</b> — e.g. 966501234567',
+    startBtn:'Start Assessment ⟵', prev:'Back', next:'Next', questionOf:(n,t,label)=>`Question ${n} of ${t} — ${label}`,
+    finish:'View Result ✓',
+    resultEyebrow:'Dina Learning Compass Result', resultEyebrowCog:'Cognitive Skills Practice Result',
+    printSub:'Student result report for parents',
+    save:'Save to Database', wa:'Send WhatsApp Summary to Parent',
+    img:'Save as Image', print:'Print Report', restart:'New Assessment',
+    tabParent:'For Parents', tabStudy:'Optimal Study Method',
+    footer:'Dina Learning Compass — internal tool for Dina Schools · all stages from kindergarten to secondary',
+    dominantBadge:(dom,pd,sec,ps)=>`Dominant style: ${dom} (${pd}%) — Secondary: ${sec} (${ps}%)`,
+    cogBadge:(area,p)=>`Top strength area: ${area} (${p}%)`,
+    savingLocal:'Saving to database...', savedLocalOnly:'Saved locally only — database link not configured yet.',
+    savedOk:'✓ Result sent to the database successfully.', savedErr:'Could not reach the database, a local copy was saved.',
+    savedDuplicate:'A matching submission for this student was just received — no duplicate row was added (local copy saved).',
+    waMsgIntro:(pn)=>`Hello ${pn||'Parent'} 🌟`, waMsgResult:(s)=>`Here is the Dina Compass result for ${s}:`,
+    waDominant:'Dominant', waSecondary:'Secondary', waTip:'Quick tip', waFooter:(b)=>`Dina Schools — ${b} 🏫`,
+    cogDisclaimer:'⚠️ This is an enrichment tool, not a diagnostic test. It does not measure IQ and does not replace a licensed psycho-educational evaluation when one is needed.'
+  },
+  fr:{ dir:'ltr', title:'Boussole d\u2019apprentissage Dina', tagline:'Plus que l\u2019éducation 💙',
+    modeEyebrow:'Commencer', modeTitle:'Choisissez un type d\u2019évaluation',
+    modeCompassName:'Boussole des styles d\u2019apprentissage', modeCompassDesc:'Identifie le style d\u2019apprentissage dominant (visuel/auditif/kinesthésique/lecture)',
+    modeCogName:'Aptitudes cognitives', modeCogDesc:'Exercices de raisonnement, mémoire et logique — à but d\u2019enrichissement uniquement',
+    modeContinue:'Continuer ⟵',
+    step1:'Étape 1', step1Title:'Informations école et élève', step1Sub:'Choisissez la section, l\u2019antenne et le niveau',
+    step2:'Étape 2', step2Title:'Informations élève et parent',
+    division:'Section', branch:'Antenne', grade:'Niveau', section:'Classe',
+    studentName:'Nom de l\u2019élève', studentNamePh:'ex : Salman Ahmed', parentName:'Nom du parent', parentNamePh:'ex : Ahmed Abdelazem',
+    parentPhone:'Numéro WhatsApp du parent', phoneHint:'Format international WhatsApp : <b>indicatif pays + numéro, sans 0 initial, sans +</b> — ex : 966501234567',
+    startBtn:'Commencer ⟵', prev:'Précédent', next:'Suivant', questionOf:(n,t,label)=>`Question ${n} sur ${t} — ${label}`,
+    finish:'Voir le résultat ✓',
+    resultEyebrow:'Résultat — Boussole Dina', resultEyebrowCog:'Résultat — Aptitudes cognitives',
+    printSub:'Rapport de résultat pour les parents',
+    save:'Enregistrer dans la base de données', wa:'Envoyer le résumé WhatsApp au parent',
+    img:'Enregistrer en image', print:'Imprimer le rapport', restart:'Nouvelle évaluation',
+    tabParent:'Pour les parents', tabStudy:'Méthode d\u2019étude optimale',
+    footer:'Boussole d\u2019apprentissage Dina — outil interne des écoles Dina · tous niveaux, de la maternelle au lycée',
+    dominantBadge:(dom,pd,sec,ps)=>`Style dominant : ${dom} (${pd}%) — Secondaire : ${sec} (${ps}%)`,
+    cogBadge:(area,p)=>`Point fort principal : ${area} (${p}%)`,
+    savingLocal:'Enregistrement en cours...', savedLocalOnly:'Enregistré localement seulement — lien de base de données non configuré.',
+    savedOk:'✓ Résultat envoyé à la base de données avec succès.', savedErr:'Connexion à la base de données impossible, copie locale enregistrée.',
+    savedDuplicate:'Un envoi identique pour cet élève vient d\u2019être reçu — aucune ligne en double n\u2019a été ajoutée (copie locale enregistrée).',
+    waMsgIntro:(pn)=>`Bonjour ${pn||'cher parent'} 🌟`, waMsgResult:(s)=>`Voici le résultat Boussole Dina pour ${s} :`,
+    waDominant:'Dominant', waSecondary:'Secondaire', waTip:'Conseil rapide', waFooter:(b)=>`Écoles Dina — ${b} 🏫`,
+    cogDisclaimer:'⚠️ Cet outil est destiné à l\u2019enrichissement, pas au diagnostic. Il ne mesure pas le QI et ne remplace pas une évaluation psychopédagogique par un professionnel agréé si besoin.'
+  }
+};
+
+const STYLE_META = {
+  V:{ ar:'بصري', en:'Visual', fr:'Visuel', color:'var(--v-color)', angle:0 },
+  A:{ ar:'سمعي', en:'Auditory', fr:'Auditif', color:'var(--a-color)', angle:90 },
+  K:{ ar:'حركي', en:'Kinesthetic', fr:'Kinesthésique', color:'var(--k-color)', angle:180 },
+  R:{ ar:'قرائي/كتابي', en:'Reading/Writing', fr:'Lecture/Écriture', color:'var(--r-color)', angle:270 }
+};
+const styleName = s => STYLE_META[s][currentLang];
+
+const RECS = {
+  V:{ parent:{ ar:["وفّر بطاقات وملصقات ملوّنة ورسومًا بيانية لدعم المذاكرة في المنزل.","استخدم خرائط ذهنية وألوانًا مختلفة لتنظيم الملخصات.","شجّعه على مشاهدة فيديوهات تعليمية موثوقة مرتبطة بالمنهج.","اربط المعلومات بصور أو رموز تسهّل تذكّرها لاحقًا."],
+      en:["Provide colorful flashcards and diagrams to support home study.","Use mind maps and color-coding to organize summaries.","Encourage watching trustworthy educational videos related to the curriculum.","Link information to images or symbols to aid recall."],
+      fr:["Utilisez des fiches et affiches colorées pour soutenir les révisions à la maison.","Utilisez des cartes mentales et des couleurs pour organiser les résumés.","Encouragez le visionnage de vidéos éducatives fiables liées au programme.","Associez les informations à des images ou symboles pour faciliter la mémorisation."]},
+    teacher:null},
+  A:{ parent:{ ar:["ناقش الدروس مع ابنك/ابنتك بصوت مسموع وشجّعه على الشرح بصوته.","استخدم تسجيلات صوتية أو بودكاست تعليمي أثناء المذاكرة.","اقرأ معه بصوت عالٍ وناقشا المحتوى سويًا.","شجّعه على الانضمام لمجموعات مذاكرة يتبادل فيها النقاش."],
+      en:["Discuss lessons aloud with your child and let them explain back to you.","Use audio recordings or educational podcasts during study time.","Read together aloud and discuss the content.","Encourage joining study groups with discussion."],
+      fr:["Discutez les leçons à voix haute avec votre enfant et laissez-le vous les expliquer.","Utilisez des enregistrements audio ou des podcasts éducatifs pendant les révisions.","Lisez ensemble à voix haute et discutez du contenu.","Encouragez la participation à des groupes d\u2019étude avec discussion."]}},
+  K:{ parent:{ ar:["وفّر أنشطة عملية ونماذج محسوسة يستكشف بها المفاهيم.","اسمح له بفواصل حركية قصيرة بين فترات المذاكرة.","اربط المعلومات بتجارب حياتية أو ألعاب تفاعلية.","شجّعه على الكتابة أو الحركة أثناء الحفظ بدلًا من الجلوس الطويل."],
+      en:["Provide hands-on activities and tangible models to explore concepts.","Allow short movement breaks between study sessions.","Link information to real-life experiences or interactive games.","Encourage writing or moving while memorizing instead of long sitting."],
+      fr:["Proposez des activités pratiques et des modèles concrets pour explorer les concepts.","Autorisez de courtes pauses actives entre les sessions de révision.","Reliez les informations à des expériences réelles ou des jeux interactifs.","Encouragez à écrire ou bouger pendant la mémorisation plutôt que de rester longtemps assis."]}},
+  R:{ parent:{ ar:["وفّر بيئة هادئة ومصادر قراءة إضافية تدعم المنهج.","شجّعه على تلخيص الدروس كتابيًا بأسلوبه الخاص.","اجعل القراءة اليومية عادة أسرية ثابتة.","زوّده بدفتر ملاحظات منظم لتدوين أفكاره."],
+      en:["Provide a quiet environment and extra reading resources.","Encourage summarizing lessons in writing, in their own words.","Make daily reading a steady family habit.","Give them an organized notebook to jot down ideas."],
+      fr:["Offrez un environnement calme et des ressources de lecture supplémentaires.","Encouragez à résumer les leçons par écrit, avec ses propres mots.","Faites de la lecture quotidienne une habitude familiale.","Donnez-lui un cahier organisé pour noter ses idées."]}}
+};
+const STUDY_TIPS = {
+  V:{ ar:["نظّم المذاكرة بخرائط ذهنية وألوان مميزة لكل موضوع.","حوّل النصوص الطويلة إلى رسوم بيانية ومخططات مختصرة.","استخدم تطبيقات العروض التقديمية لمراجعة المحتوى قبل الاختبار."],
+      en:["Organize study with mind maps and distinct colors per topic.","Turn long texts into diagrams and concise charts.","Use presentation apps to review content before a test."],
+      fr:["Organisez les révisions avec des cartes mentales et des couleurs par thème.","Transformez les longs textes en schémas et diagrammes concis.","Utilisez des applications de présentation pour réviser avant un contrôle."]},
+  A:{ ar:["سجّل ملخصات صوتية لنفسك واستمع لها أثناء التنقل.","اشرح المادة لشخص آخر بصوت عالٍ — الشرح يرسّخ الفهم.","استخدم الأناشيد أو الجمل الإيقاعية لحفظ القواعد."],
+      en:["Record voice summaries and listen to them on the go.","Explain the material to someone else aloud — teaching cements understanding.","Use rhymes or rhythmic phrases to memorize rules."],
+      fr:["Enregistrez des résumés audio et écoutez-les en déplacement.","Expliquez la matière à voix haute à quelqu\u2019un d\u2019autre — enseigner ancre la compréhension.","Utilisez des comptines ou phrases rythmées pour mémoriser les règles."]},
+  K:{ ar:["قسّم وقت المذاكرة إلى فترات قصيرة مع حركة بينها.","حوّل المعلومات النظرية إلى تجربة أو نشاط عملي كلما أمكن.","استخدم بطاقات تُمسك وتُرتّب فعليًا أثناء المراجعة."],
+      en:["Split study time into short sessions with movement in between.","Turn theoretical information into a hands-on activity whenever possible.","Use physical cards you can hold and arrange while reviewing."],
+      fr:["Divisez les révisions en courtes sessions entrecoupées de mouvement.","Transformez les notions théoriques en activité pratique dès que possible.","Utilisez des fiches physiques à manipuler pendant la révision."]},
+  R:{ ar:["اكتب ملخصًا بأسلوبك الخاص بعد كل درس مباشرة.","استخدم القوائم والنقاط المرتبة لتنظيم المعلومات.","راجع عبر إعادة الكتابة لا القراءة السلبية فقط."],
+      en:["Write a summary in your own words right after each lesson.","Use organized lists and bullet points.","Review by rewriting, not just passive reading."],
+      fr:["Rédigez un résumé avec vos propres mots juste après chaque leçon.","Utilisez des listes organisées et des puces.","Révisez en réécrivant, pas seulement en lisant passivement."]}
+};
+</script>
+<script>
+/* ================= بنوك أسئلة بوصلة أنماط التعلّم (عربي/إنجليزي/فرنسي) ================= */
+const QBANKS = {
+kg: [
+ {styles:['V','A','K','R'],
+  ar:{t:"لما تبي تتعلم شكل حرف جديد، تحب:", o:["تشوف صورته وتلوّنه 🎨","تسمع أغنية عنه 🎵","تكتبه بإصبعك في الرمل ✋","تكرره بصوت عالٍ مع المعلمة 🔤"]},
+  en:{t:"When learning a new letter shape, you like to:", o:["See its picture and color it 🎨","Hear a song about it 🎵","Trace it with your finger in sand ✋","Repeat it aloud with the teacher 🔤"]},
+  fr:{t:"Pour apprendre une nouvelle lettre, tu aimes :", o:["Voir son image et la colorier 🎨","Écouter une chanson sur elle 🎵","La tracer du doigt dans le sable ✋","La répéter à voix haute avec la maîtresse 🔤"]}},
+ {styles:['V','A','K','R'],
+  ar:{t:"في وقت القصة، تحب أكثر:", o:["تتفرج على الصور 🖼️","تسمع المعلمة تحكي بصوت مميز 👂","تمثّل الشخصيات بحركاتك 🤸","تشاور على الكلمات وتقرأ معها 📖"]},
+  en:{t:"During story time, you enjoy most:", o:["Looking at the pictures 🖼️","Listening to the teacher's voice 👂","Acting out characters 🤸","Pointing at words and reading along 📖"]},
+  fr:{t:"Pendant l\u2019histoire, tu aimes surtout :", o:["Regarder les images 🖼️","Écouter la voix de la maîtresse 👂","Imiter les personnages 🤸","Montrer les mots et lire en même temps 📖"]}},
+ {styles:['V','A','K','R'],
+  ar:{t:"لما تتعلم عدّ الأرقام، الأسهل لك:", o:["تشوف بطاقات فيها أرقام ملوّنة","تسمع أغنية العدّ","تعدّ بأصابعك وتتحرك","تكرر الأرقام بصوتك"]},
+  en:{t:"When counting numbers, it's easiest to:", o:["See colorful number cards","Hear a counting song","Count on your fingers while moving","Repeat the numbers aloud"]},
+  fr:{t:"Pour apprendre à compter, le plus simple pour toi :", o:["Voir des cartes de chiffres colorées","Écouter une chanson pour compter","Compter sur tes doigts en bougeant","Répéter les chiffres à voix haute"]}},
+ {styles:['V','A','K','R'],
+  ar:{t:"وش يخليك تركّز أكثر بالفصل؟", o:["لوحة فيها صور ملوّنة","صوت المعلمة وهي تشرح","لعبة تتحرك فيها","بطاقات فيها كلمات"]},
+  en:{t:"What helps you focus most in class?", o:["A colorful picture board","The teacher's explaining voice","A game you move around in","Word cards"]},
+  fr:{t:"Qu\u2019est-ce qui t\u2019aide le plus à te concentrer en classe ?", o:["Une affiche avec des images colorées","La voix de la maîtresse qui explique","Un jeu où tu bouges","Des cartes avec des mots"]}},
+ {styles:['V','A','K','R'],
+  ar:{t:"لما تبي تفتكر شي تعلمته أمس:", o:["تتذكر شكله أو لونه","تتذكر صوته أو أغنيته","تتذكر وأنت تسويه بيدك","تتذكر لما قريته أو كررته"]},
+  en:{t:"To recall something you learned yesterday:", o:["You remember its shape or color","You remember its sound or song","You remember doing it with your hands","You remember reading or repeating it"]},
+  fr:{t:"Pour te souvenir de ce que tu as appris hier :", o:["Tu te rappelles sa forme ou sa couleur","Tu te rappelles son son ou sa chanson","Tu te rappelles l\u2019avoir fait avec tes mains","Tu te rappelles l\u2019avoir lu ou répété"]}},
+ {styles:['V','A','K','R'],
+  ar:{t:"ألعابك المفضلة في الروضة:", o:["الرسم والألوان","الأناشيد والموسيقى","الحركة والبناء بالمكعبات","بطاقات الحروف والكلمات"]},
+  en:{t:"Your favorite kindergarten activities:", o:["Drawing and coloring","Songs and music","Movement and building blocks","Letter and word cards"]},
+  fr:{t:"Tes activités préférées à la maternelle :", o:["Le dessin et le coloriage","Les chansons et la musique","Le mouvement et les blocs à construire","Les cartes de lettres et de mots"]}},
+ {styles:['V','A','K','R'],
+  ar:{t:"لما تسوّي شي خطأ وتبي تتعلم الصح، تحب المعلمة:", o:["تريك الصورة الصحيحة","تشرح لك بصوتها","تخليك تجرب بنفسك","تكرر لك الكلام"]},
+  en:{t:"When you make a mistake and need to learn the right way, you like the teacher to:", o:["Show you the correct picture","Explain it with her voice","Let you try it yourself","Repeat the words to you"]},
+  fr:{t:"Quand tu te trompes, tu préfères que la maîtresse :", o:["Te montre l\u2019image correcte","T\u2019explique avec sa voix","Te laisse essayer toi-même","Te répète les mots"]}},
+ {styles:['V','A','K','R'],
+  ar:{t:"أحلى نشاط بالنسبة لك:", o:["مشاهدة فيديو أو صور","الاستماع لقصة صوتية","اللعب الحركي بالساحة","تلوين الحروف وتتبعها"]},
+  en:{t:"Your favorite kind of activity:", o:["Watching a video or pictures","Listening to an audio story","Active outdoor play","Coloring and tracing letters"]},
+  fr:{t:"Ton activité préférée :", o:["Regarder une vidéo ou des images","Écouter une histoire audio","Jouer activement dehors","Colorier et tracer des lettres"]}},
+ {styles:['V','A','K','R'],
+  ar:{t:"لما تشوف شكل حيوان جديد، تحب تتعرف عليه من خلال:", o:["صورته الملوّنة","صوته وصفة المعلمة له","تقليد حركته","تكرار اسمه بصوتك"]},
+  en:{t:"When you see a new animal, you like to learn about it through:", o:["Its colorful picture","Its sound and the teacher's description","Imitating its movement","Repeating its name aloud"]},
+  fr:{t:"Pour découvrir un nouvel animal, tu aimes :", o:["Voir son image colorée","Entendre son cri et la description de la maîtresse","Imiter son mouvement","Répéter son nom à voix haute"]}},
+ {styles:['V','A','K','R'],
+  ar:{t:"في الرحلة أو النشاط خارج الفصل، أكثر شي يشدّك:", o:["الألوان والمناظر","الأصوات من حولك","الجري واللعب","لافتات فيها كلمات تعرفها"]},
+  en:{t:"On a trip or outdoor activity, what draws you most is:", o:["Colors and scenery","Sounds around you","Running and playing","Signs with words you know"]},
+  fr:{t:"Lors d\u2019une sortie, ce qui t\u2019attire le plus :", o:["Les couleurs et le paysage","Les sons autour de toi","Courir et jouer","Des panneaux avec des mots que tu connais"]}}
+],
+primaryLower: [
+ {styles:['V','A','K','R'],
+  ar:{t:"عند شرح درس جديد، أفهم أسرع لما:", o:["أشوف صورة أو رسم توضيحي","المعلم يشرح بصوته","أجرب بنفسي وألمس الأدوات","أقرأ النص وأكتب ملاحظات"]},
+  en:{t:"When a new lesson is explained, I understand faster when:", o:["I see a picture or diagram","The teacher explains verbally","I try it myself and touch the tools","I read the text and take notes"]},
+  fr:{t:"Pour une nouvelle leçon, je comprends plus vite quand :", o:["Je vois une image ou un schéma","Le professeur explique oralement","J\u2019essaie moi-même et touche le matériel","Je lis le texte et prends des notes"]}},
+ {styles:['V','A','K','R'],
+  ar:{t:"لما أحفظ معلومة، أتذكرها أحسن إذا:", o:["شفتها بشكل أو رسمة","سمعتها بصوت أو أغنية","سويت حركة وأنا أحفظها","كتبتها أكثر من مرة"]},
+  en:{t:"When memorizing information, I recall it best if I:", o:["Saw it as a shape or picture","Heard it as a sound or song","Did a movement while memorizing","Wrote it more than once"]},
+  fr:{t:"Pour mémoriser une information, je m\u2019en souviens mieux si :", o:["Je l\u2019ai vue sous forme d\u2019image","Je l\u2019ai entendue comme un son ou une chanson","J\u2019ai fait un mouvement en mémorisant","Je l\u2019ai écrite plusieurs fois"]}},
+ {styles:['V','A','K','R'],
+  ar:{t:"في وقت الفراغ أحب:", o:["أرسم أو أشاهد صور","أسمع قصص أو أغاني","ألعب وأتحرك","أقرأ كتاب أو مجلة"]},
+  en:{t:"In my free time I like to:", o:["Draw or look at pictures","Listen to stories or songs","Play and move around","Read a book or magazine"]},
+  fr:{t:"Pendant mon temps libre, j\u2019aime :", o:["Dessiner ou regarder des images","Écouter des histoires ou chansons","Jouer et bouger","Lire un livre ou magazine"]}},
+ {styles:['V','A','K','R'],
+  ar:{t:"لو ضاع مني طريق الفصل، أتذكره من:", o:["شكل الأبواب والألوان","أسأل زميلي","أمشي وأتذكر بجسمي","أقرأ اللوحات المكتوبة"]},
+  en:{t:"If I forgot the way to my classroom, I'd recall it by:", o:["The shape and color of the doors","Asking a classmate","Walking and remembering with my body","Reading the written signs"]},
+  fr:{t:"Si j\u2019oubliais le chemin de ma classe, je m\u2019en souviendrais par :", o:["La forme et la couleur des portes","Demander à un camarade","En marchant, mon corps s\u2019en souvient","En lisant les panneaux écrits"]}},
+ {styles:['V','A','K','R'],
+  ar:{t:"أفضل طريقة أفهم بها مسألة رياضيات:", o:["رسم أو مخطط","المعلم يشرحها بصوته خطوة خطوة","أستخدم أدوات محسوسة (مكعبات مثلاً)","أقرأ المسألة وأكتب الحل"]},
+  en:{t:"My best way to understand a math problem:", o:["A drawing or diagram","The teacher explaining step by step","Using tangible tools (like blocks)","Reading the problem and writing the solution"]},
+  fr:{t:"Ma meilleure façon de comprendre un problème de maths :", o:["Un dessin ou schéma","Le professeur explique étape par étape","Utiliser du matériel concret (des blocs)","Lire le problème et écrire la solution"]}},
+ {styles:['V','A','K','R'],
+  ar:{t:"أثناء الحصة، ينشتت تركيزي إذا:", o:["السبورة فيها كتابة كثيرة بلا صور","الصوت رتيب بلا تنويع","جلست فترة طويلة بدون حركة","ما فيه نص أقرأه بنفسي"]},
+  en:{t:"During class, I lose focus if:", o:["The board has lots of text with no pictures","The voice is monotone with no variation","I sit still for too long","There's no text for me to read myself"]},
+  fr:{t:"En classe, je perds ma concentration si :", o:["Le tableau a beaucoup de texte sans images","La voix est monotone","Je reste assis trop longtemps sans bouger","Il n\u2019y a pas de texte à lire moi-même"]}},
+ {styles:['V','A','K','R'],
+  ar:{t:"أحب أعرض واجبي أمام الفصل عن طريق:", o:["ملصق أو رسم","أتكلم وأشرح بصوتي","عرض عملي أو تمثيل","أقرأ من ورقة كتبتها"]},
+  en:{t:"I like to present my homework to the class via:", o:["A poster or drawing","Speaking and explaining aloud","A practical demo or acting it out","Reading from a paper I wrote"]},
+  fr:{t:"J\u2019aime présenter mes devoirs à la classe avec :", o:["Une affiche ou un dessin","En parlant et expliquant à voix haute","Une démonstration pratique ou un mime","En lisant une feuille que j\u2019ai écrite"]}},
+ {styles:['V','A','K','R'],
+  ar:{t:"أفضل جو للمذاكرة:", o:["مكان فيه ألوان وصور تساعدني","أذاكر بصوت مسموع","أتحرك وأنا أذاكر","مكان هادئ أقرأ فيه بصمت"]},
+  en:{t:"My preferred study atmosphere:", o:["A place with colors and pictures that help me","Studying out loud","Moving while I study","A quiet place to read silently"]},
+  fr:{t:"Mon ambiance de révision préférée :", o:["Un endroit avec couleurs et images qui m\u2019aident","Réviser à voix haute","Bouger pendant que je révise","Un endroit calme pour lire en silence"]}},
+ {styles:['V','A','K','R'],
+  ar:{t:"لما أتعلم كلمة إنجليزية جديدة:", o:["أربطها بصورة","أكررها بصوتي","أمثّل معناها بحركة","أكتبها عدة مرات"]},
+  en:{t:"When learning a new English word:", o:["I link it to a picture","I repeat it aloud","I act out its meaning","I write it several times"]},
+  fr:{t:"Pour apprendre un nouveau mot d\u2019anglais :", o:["Je l\u2019associe à une image","Je le répète à voix haute","Je mime son sens","Je l\u2019écris plusieurs fois"]}},
+ {styles:['V','A','K','R'],
+  ar:{t:"أكثر شي يشجعني على الدراسة:", o:["شارات وألوان ورسوم","كلام تشجيعي من المعلم","نشاط حركي كمكافأة","قراءة قصة تحفيزية"]},
+  en:{t:"What motivates me most to study:", o:["Badges, colors and drawings","Encouraging words from the teacher","A movement activity as a reward","Reading a motivating story"]},
+  fr:{t:"Ce qui me motive le plus à étudier :", o:["Des badges, couleurs et dessins","Des mots d\u2019encouragement du professeur","Une activité physique comme récompense","Lire une histoire motivante"]}},
+ {styles:['V','A','K','R'],
+  ar:{t:"عندما أقرأ قصة، أستمتع أكثر بـ:", o:["الصور المرافقة للنص","أن يقرأها لي أحد بصوت معبّر","تمثيل أحداثها","قراءتها بنفسي كلمة كلمة"]},
+  en:{t:"When reading a story, I enjoy most:", o:["The pictures alongside the text","Someone reading it to me expressively","Acting out its events","Reading it myself word by word"]},
+  fr:{t:"En lisant une histoire, j\u2019aime surtout :", o:["Les images qui accompagnent le texte","Que quelqu\u2019un me la lise avec expression","Mimer ses événements","La lire moi-même mot à mot"]}},
+ {styles:['V','A','K','R'],
+  ar:{t:"في حصة العلوم، أفهم أكثر عندما:", o:["أشوف تجربة أو صورة توضيحية","المعلم يشرح لي شفهيًا بالتفصيل","أجرب التجربة بنفسي","أقرأ خطوات التجربة"]},
+  en:{t:"In science class, I understand more when:", o:["I see an experiment or illustration","The teacher explains verbally in detail","I try the experiment myself","I read the experiment steps"]},
+  fr:{t:"En sciences, je comprends mieux quand :", o:["Je vois une expérience ou une illustration","Le professeur explique oralement en détail","J\u2019essaie l\u2019expérience moi-même","Je lis les étapes de l\u2019expérience"]}}
+]
+};
+</script>
+<script>
+Object.assign(QBANKS, {
+primaryUpper: [
+ {styles:['V','A','K','R'],
+  ar:{t:"أفهم الدرس بشكل أفضل عندما:", o:["أشاهد خريطة ذهنية أو رسمًا بيانيًا","أستمع لشرح مفصّل","أطبّق ما تعلمته عمليًا","أقرأ النص وألخصه بنفسي"]},
+  en:{t:"I understand a lesson better when:", o:["I see a mind map or chart","I hear a detailed explanation","I apply what I learned practically","I read the text and summarize it myself"]},
+  fr:{t:"Je comprends mieux une leçon quand :", o:["Je vois une carte mentale ou un graphique","J\u2019entends une explication détaillée","J\u2019applique ce que j\u2019ai appris concrètement","Je lis le texte et le résume moi-même"]}},
+ {styles:['V','A','K','R'],
+  ar:{t:"عند حل مشروع مدرسي، أبدأ بـ:", o:["رسم مخطط أو تصميم","مناقشة الفكرة مع الآخرين","تجربة عملية مباشرة","البحث والقراءة أولًا"]},
+  en:{t:"When starting a school project, I begin with:", o:["Sketching a plan or design","Discussing the idea with others","A hands-on trial","Researching and reading first"]},
+  fr:{t:"Pour un projet scolaire, je commence par :", o:["Esquisser un plan ou design","Discuter de l\u2019idée avec d\u2019autres","Un essai pratique direct","Rechercher et lire d\u2019abord"]}},
+ {styles:['V','A','K','R'],
+  ar:{t:"أتذكر المعلومات الصعبة عندما:", o:["أربطها برسم أو لون معيّن","أشرحها لشخص آخر بصوت عالٍ","أكتبها وأنا أتحرك أو أمشي","ألخصها كتابيًا بأسلوبي"]},
+  en:{t:"I recall difficult information when I:", o:["Link it to a drawing or specific color","Explain it aloud to someone else","Write it while moving or walking","Summarize it in writing my own way"]},
+  fr:{t:"Je retiens les informations difficiles quand je :", o:["Les associe à un dessin ou une couleur","Les explique à voix haute à quelqu\u2019un","Les écris en bougeant ou marchant","Les résume par écrit à ma façon"]}},
+ {styles:['V','A','K','R'],
+  ar:{t:"المادة التي أتفوق فيها غالبًا مرتبطة بـ:", o:["الرسم والتصميم والخرائط","المناقشات والحوار","التجارب العملية والرياضة","القراءة والتعبير الكتابي"]},
+  en:{t:"The subject I usually excel in relates to:", o:["Drawing, design and maps","Discussions and dialogue","Hands-on experiments and sports","Reading and written expression"]},
+  fr:{t:"La matière où j\u2019excelle est souvent liée à :", o:["Le dessin, design et cartes","Les discussions et le dialogue","Les expériences pratiques et le sport","La lecture et l\u2019expression écrite"]}},
+ {styles:['V','A','K','R'],
+  ar:{t:"عند المذاكرة لاختبار، أفضّل:", o:["تلخيص بصري بالألوان والأسهم","تسجيل صوتي أستمع له","بطاقات أراجعها وأنا أتحرك","إعادة كتابة الملخصات"]},
+  en:{t:"When studying for a test, I prefer:", o:["A visual summary with colors and arrows","An audio recording to listen to","Flashcards I review while moving","Rewriting my summaries"]},
+  fr:{t:"Pour réviser un contrôle, je préfère :", o:["Un résumé visuel avec couleurs et flèches","Un enregistrement audio à écouter","Des fiches que je révise en bougeant","Réécrire mes résumés"]}},
+ {styles:['V','A','K','R'],
+  ar:{t:"في العروض التقديمية، أشعر بثقة أكبر عندما:", o:["العرض فيه صور وشرائح جذابة","أتكلم بطلاقة وأشرح شفهيًا","أستخدم نموذجًا عمليًا أثناء العرض","معي نص مكتوب أستند عليه"]},
+  en:{t:"In presentations, I feel more confident when:", o:["The slides have attractive visuals","I speak fluently and explain verbally","I use a hands-on model during the talk","I have a written script to rely on"]},
+  fr:{t:"En exposé, je me sens plus confiant quand :", o:["Les diapositives ont de beaux visuels","Je parle couramment et explique oralement","J\u2019utilise un modèle concret pendant l\u2019exposé","J\u2019ai un texte écrit sur lequel m\u2019appuyer"]}},
+ {styles:['V','A','K','R'],
+  ar:{t:"أفضل وسيلة أتعلم منها موضوعًا جديدًا خارج المدرسة:", o:["فيديو توضيحي","بودكاست أو تسجيل صوتي","تجربة تفاعلية أو ورشة عمل","مقال أو كتاب"]},
+  en:{t:"My favorite way to learn a new topic outside school:", o:["An explainer video","A podcast or audio recording","An interactive workshop","An article or book"]},
+  fr:{t:"Ma façon préférée d\u2019apprendre un sujet hors école :", o:["Une vidéo explicative","Un podcast ou enregistrement audio","Un atelier interactif","Un article ou un livre"]}},
+ {styles:['V','A','K','R'],
+  ar:{t:"عندما أواجه صعوبة في مسألة، أفضّل:", o:["رسم توضيحي للمسألة","شرح شفهي إضافي","محاولة حلها بطريقتي الخاصة عمليًا","قراءة أمثلة محلولة"]},
+  en:{t:"When facing a tough problem, I prefer:", o:["An illustrative diagram of it","Extra verbal explanation","Trying to solve it my own practical way","Reading solved examples"]},
+  fr:{t:"Face à un problème difficile, je préfère :", o:["Un schéma illustratif","Une explication orale supplémentaire","Essayer de le résoudre à ma façon","Lire des exemples résolus"]}},
+ {styles:['V','A','K','R'],
+  ar:{t:"أحب العمل الجماعي عندما:", o:["نستخدم لوحة أو رسومات مشتركة","نتناقش ونتبادل الآراء بصوت عالٍ","نقسّم المهام العملية بيننا","نكتب تقريرًا مشتركًا"]},
+  en:{t:"I enjoy group work when:", o:["We use a shared board or drawings","We discuss and exchange views aloud","We split practical tasks between us","We write a joint report"]},
+  fr:{t:"J\u2019aime le travail de groupe quand :", o:["On utilise un tableau ou dessins communs","On discute et échange à voix haute","On répartit les tâches pratiques","On écrit un rapport commun"]}},
+ {styles:['V','A','K','R'],
+  ar:{t:"الطريقة التي أنظّم بها وقتي ومهامي:", o:["جدول ملوّن أو رسم بياني","تذكيرات صوتية","أنجز المهام تباعًا وأنا متحرك بين الأنشطة","قائمة مكتوبة مرتبة"]},
+  en:{t:"How I organize my time and tasks:", o:["A colorful chart or diagram","Voice reminders","Moving between activities to get tasks done","An ordered written list"]},
+  fr:{t:"Comment j\u2019organise mon temps et mes tâches :", o:["Un tableau ou graphique coloré","Des rappels vocaux","En bougeant entre les activités","Une liste écrite ordonnée"]}},
+ {styles:['V','A','K','R'],
+  ar:{t:"أشعر بالملل في الحصة إذا:", o:["لا توجد وسائل بصرية","الشرح رتيب بلا نقاش","جلست طويلًا دون نشاط","لا يوجد نص أقرأه بنفسي"]},
+  en:{t:"I get bored in class if:", o:["There are no visual aids","The explanation is monotone with no discussion","I sit too long with no activity","There's no text for me to read myself"]},
+  fr:{t:"Je m\u2019ennuie en classe si :", o:["Il n\u2019y a pas de supports visuels","L\u2019explication est monotone sans discussion","Je reste assis trop longtemps sans activité","Il n\u2019y a pas de texte à lire moi-même"]}},
+ {styles:['V','A','K','R'],
+  ar:{t:"عند تعلم قاعدة نحوية أو رياضية جديدة، الأنسب لي:", o:["مخطط يوضّح خطوات القاعدة","شرح شفهي مع أمثلة منطوقة","تطبيق القاعدة على أمثلة عملية فورًا","قراءة القاعدة وكتابتها بأسلوبي"]},
+  en:{t:"When learning a new grammar or math rule, best for me is:", o:["A diagram showing the rule's steps","Verbal explanation with spoken examples","Applying the rule to practical examples right away","Reading the rule and rewriting it my way"]},
+  fr:{t:"Pour une nouvelle règle de grammaire ou de maths, le mieux pour moi :", o:["Un schéma montrant les étapes","Une explication orale avec exemples","Appliquer la règle tout de suite en pratique","Lire la règle et la réécrire à ma façon"]}},
+ {styles:['V','A','K','R'],
+  ar:{t:"في حصة اللغة العربية، أستمتع أكثر بـ:", o:["الخرائط الذهنية للنصوص","الاستماع للنص وتحليله شفهيًا","تمثيل مشاهد من النص","قراءة النص وتحليله كتابيًا"]},
+  en:{t:"In Arabic class, I enjoy most:", o:["Mind maps of texts","Listening to and analyzing a text verbally","Acting out scenes from the text","Reading and analyzing the text in writing"]},
+  fr:{t:"En cours de langue, j\u2019aime surtout :", o:["Les cartes mentales des textes","Écouter et analyser un texte oralement","Mimer des scènes du texte","Lire et analyser le texte par écrit"]}}
+]
+});
+</script>
+<script>
+Object.assign(QBANKS, {
+intermediate: [
+ {styles:['V','A','K','R'],
+  ar:{t:"عند تعلم موضوع جديد، أميل غالبًا إلى:", o:["استخدام الرسوم البيانية والخرائط الذهنية","الاستماع للشرح والنقاش الصوتي","التطبيق العملي المباشر","القراءة المتعمقة وتدوين الملاحظات"]},
+  en:{t:"When learning a new topic, I usually lean towards:", o:["Using charts and mind maps","Listening to explanation and discussion","Direct hands-on application","In-depth reading and note-taking"]},
+  fr:{t:"Pour apprendre un nouveau sujet, je préfère généralement :", o:["Utiliser des graphiques et cartes mentales","Écouter l\u2019explication et la discussion","L\u2019application pratique directe","Une lecture approfondie et des notes"]}},
+ {styles:['V','A','K','R'],
+  ar:{t:"عند المراجعة قبل الاختبار، أعتمد على:", o:["ملخصات بصرية بالألوان والرموز","مناقشة المادة مع زميل بصوت عالٍ","حل تمارين وتطبيقات عملية","إعادة كتابة وقراءة الملخصات"]},
+  en:{t:"When reviewing before a test, I rely on:", o:["Visual summaries with colors and symbols","Discussing the material aloud with a peer","Solving exercises and practical applications","Rewriting and reading summaries"]},
+  fr:{t:"Pour réviser avant un contrôle, je compte sur :", o:["Des résumés visuels avec couleurs et symboles","Discuter la matière à voix haute avec un camarade","Résoudre des exercices pratiques","Réécrire et relire des résumés"]}},
+ {styles:['V','A','K','R'],
+  ar:{t:"أفضل شكل لشرح المعلم:", o:["عروض تقديمية ورسوم توضيحية","شرح شفهي مفصل وحوار مفتوح","أنشطة وتجارب عملية","مصادر مكتوبة وملخصات"]},
+  en:{t:"My preferred teaching format:", o:["Slides and illustrative diagrams","Detailed verbal explanation and open dialogue","Practical activities and experiments","Written resources and summaries"]},
+  fr:{t:"Ma façon préférée d\u2019enseignement :", o:["Diapositives et schémas illustratifs","Explication orale détaillée et dialogue ouvert","Activités et expériences pratiques","Ressources écrites et résumés"]}},
+ {styles:['V','A','K','R'],
+  ar:{t:"عندما أشرح فكرة لصديق، أستخدم:", o:["رسمًا أو مخططًا","الشرح الشفهي فقط","مثالًا عمليًا نجرّبه معًا","نصًا مكتوبًا أو ملاحظات"]},
+  en:{t:"When explaining an idea to a friend, I use:", o:["A drawing or diagram","Verbal explanation only","A hands-on example we try together","A written text or notes"]},
+  fr:{t:"Pour expliquer une idée à un ami, j\u2019utilise :", o:["Un dessin ou schéma","Une explication orale uniquement","Un exemple pratique qu\u2019on essaie ensemble","Un texte écrit ou des notes"]}},
+ {styles:['V','A','K','R'],
+  ar:{t:"في المشاريع البحثية، أبدأ عادة بـ:", o:["تصميم هيكل بصري للمشروع","مقابلات ونقاشات جمع المعلومات","تجربة عملية أو نموذج أولي","القراءة والبحث الأكاديمي"]},
+  en:{t:"In research projects, I usually start with:", o:["Designing a visual structure for the project","Interviews and discussions to gather information","A practical trial or prototype","Academic reading and research"]},
+  fr:{t:"Pour un projet de recherche, je commence par :", o:["Concevoir une structure visuelle du projet","Des entretiens pour recueillir des informations","Un essai pratique ou prototype","Des lectures et recherches académiques"]}},
+ {styles:['V','A','K','R'],
+  ar:{t:"أشعر أنني أتعلم بشكل أعمق عندما:", o:["أرى الفكرة مصوّرة أو ممثّلة بيانيًا","أسمعها وأناقشها","أطبّقها بيدي أو بجسدي","أقرأها وأكتب عنها بأسلوبي"]},
+  en:{t:"I feel I learn more deeply when I:", o:["See the idea illustrated or charted","Hear it and discuss it","Apply it with my hands or body","Read it and write about it my way"]},
+  fr:{t:"J\u2019apprends plus en profondeur quand je :", o:["Vois l\u2019idée illustrée ou schématisée","L\u2019entends et la discute","L\u2019applique avec mes mains ou mon corps","La lis et écris à ma façon"]}},
+ {styles:['V','A','K','R'],
+  ar:{t:"أفضّل حل الواجبات:", o:["باستخدام رسوم وجداول","بمناقشة جماعية","بتجربة وتكرار عملي","بالقراءة الفردية الهادئة"]},
+  en:{t:"I prefer to do homework:", o:["Using drawings and tables","Through group discussion","With practical trial and repetition","Through quiet individual reading"]},
+  fr:{t:"Je préfère faire mes devoirs :", o:["Avec des dessins et tableaux","Par discussion de groupe","Par essai pratique répété","Par lecture individuelle calme"]}},
+ {styles:['V','A','K','R'],
+  ar:{t:"عند مواجهة مفهوم معقّد، الأسهل لفهمي:", o:["مقطع فيديو أو رسم متحرك","محاضرة صوتية أو بودكاست","محاكاة أو تجربة عملية","مقال أو فصل من كتاب"]},
+  en:{t:"Facing a complex concept, easiest for me is:", o:["A video clip or animation","An audio lecture or podcast","A simulation or hands-on trial","An article or book chapter"]},
+  fr:{t:"Face à un concept complexe, le plus simple pour moi :", o:["Une vidéo ou animation","Un cours audio ou podcast","Une simulation ou essai pratique","Un article ou chapitre de livre"]}},
+ {styles:['V','A','K','R'],
+  ar:{t:"طريقتي المفضّلة لتنظيم المذاكرة:", o:["جدول أو خريطة ذهنية ملوّنة","تسجيل صوتي لنفسي وأنا أشرح","جلسات مذاكرة قصيرة مع فواصل حركية","قوائم وملخصات مكتوبة مفصّلة"]},
+  en:{t:"My favorite way to organize studying:", o:["A colorful chart or mind map","Recording myself explaining aloud","Short study sessions with movement breaks","Detailed written lists and summaries"]},
+  fr:{t:"Ma façon préférée d\u2019organiser mes révisions :", o:["Un tableau ou carte mentale colorée","M\u2019enregistrer en train d\u2019expliquer","De courtes sessions avec pauses actives","Des listes et résumés écrits détaillés"]}},
+ {styles:['V','A','K','R'],
+  ar:{t:"في الأنشطة اللاصفية، أنجذب أكثر إلى:", o:["التصميم والفنون البصرية","النقاش والإذاعة المدرسية","الرياضة والأندية العملية","النوادي القرائية والكتابية"]},
+  en:{t:"In extracurricular activities, I'm drawn most to:", o:["Design and visual arts","Debate and school broadcasting","Sports and hands-on clubs","Reading and writing clubs"]},
+  fr:{t:"Dans les activités parascolaires, je suis attiré par :", o:["Le design et les arts visuels","Le débat et la radio scolaire","Le sport et les clubs pratiques","Les clubs de lecture et d\u2019écriture"]}},
+ {styles:['V','A','K','R'],
+  ar:{t:"عند تذكّر حدث تاريخي أو معلومة علمية:", o:["أتذكر الصورة أو الرسم المرتبط به","أتذكر كيف شُرح لي شفهيًا","أتذكره من خلال نشاط طبّقته","أتذكره من النص الذي قرأته"]},
+  en:{t:"Recalling a historical event or scientific fact:", o:["I remember the related image or diagram","I remember how it was explained verbally","I remember it through an activity I did","I remember it from the text I read"]},
+  fr:{t:"Pour un fait historique ou scientifique, je me souviens :", o:["De l\u2019image ou schéma associé","De la façon dont ça a été expliqué oralement","D\u2019une activité pratique que j\u2019ai faite","Du texte que j\u2019ai lu"]}},
+ {styles:['V','A','K','R'],
+  ar:{t:"أفضل بيئة للتركيز أثناء الدراسة:", o:["مساحة منظمة بصريًا وخالية من الفوضى","مكان أستطيع فيه التحدث أو الاستماع بصوت","مكان أستطيع فيه التحرك والتغيير بين الأوضاع","مكان هادئ تمامًا للقراءة المركّزة"]},
+  en:{t:"My best environment to focus while studying:", o:["A visually organized, clutter-free space","A place where I can talk or listen aloud","A place where I can move and change position","A completely quiet place for focused reading"]},
+  fr:{t:"Mon meilleur environnement pour me concentrer :", o:["Un espace visuellement organisé et rangé","Un endroit où je peux parler ou écouter","Un endroit où je peux bouger","Un endroit très calme pour lire"]}},
+ {styles:['V','A','K','R'],
+  ar:{t:"عند حفظ مصطلحات علمية جديدة، أنجح أكثر عندما:", o:["أربطها برسوم أو أيقونات","أكررها بصوت عالٍ عدة مرات","أستخدم بطاقات ألعب بها وأصنّفها","أكتبها في دفتر مصطلحات خاص"]},
+  en:{t:"Memorizing new scientific terms, I succeed most when I:", o:["Link them to drawings or icons","Repeat them aloud several times","Use cards I sort and play with","Write them in a dedicated glossary notebook"]},
+  fr:{t:"Pour mémoriser des termes scientifiques, je réussis mieux quand je :", o:["Les associe à des dessins ou icônes","Les répète à voix haute plusieurs fois","Utilise des fiches que je trie et manipule","Les écris dans un carnet de vocabulaire"]}},
+ {styles:['V','A','K','R'],
+  ar:{t:"عند تحضير عرض ديني أو اجتماعي (إذاعة، ندوة)، أفضّل:", o:["تجهيز عرض شرائح جذاب","التدرب على الإلقاء الشفهي","تمثيل جزء من الموضوع عمليًا","كتابة نص العرض بالكامل"]},
+  en:{t:"Preparing a school assembly or talk, I prefer to:", o:["Prepare an attractive slideshow","Practice verbal delivery","Act out part of the topic practically","Write the full script"]},
+  fr:{t:"Pour préparer un exposé scolaire, je préfère :", o:["Préparer un diaporama attractif","M\u2019entraîner à la présentation orale","Mimer une partie du sujet","Écrire le texte complet"]}}
+]
+});
+</script>
+<script>
+Object.assign(QBANKS, {
+secondary: [
+ {styles:['V','A','K','R'],
+  ar:{t:"عند دراسة موضوع أكاديمي جديد، أعتمد بالدرجة الأولى على:", o:["المخططات والرسوم البيانية والإنفوجرافيك","المحاضرات والنقاشات الشفهية","التطبيق العملي والتجارب","القراءة المكثّفة والتلخيص الكتابي"]},
+  en:{t:"Studying a new academic topic, I rely first on:", o:["Diagrams, charts and infographics","Lectures and verbal discussions","Hands-on application and experiments","Intensive reading and written summarizing"]},
+  fr:{t:"Pour étudier un nouveau sujet académique, je compte d\u2019abord sur :", o:["Schémas, graphiques et infographies","Cours et discussions orales","L\u2019application pratique et les expériences","Une lecture intensive et un résumé écrit"]}},
+ {styles:['V','A','K','R'],
+  ar:{t:"استراتيجيتي في مراجعة مادة كثيفة قبل اختبار مهم:", o:["خرائط ذهنية ورسوم توضيحية شاملة","مجموعات مذاكرة ونقاش صوتي","حل نماذج اختبارات وتمارين مكثفة","إعادة صياغة الملخصات كتابيًا"]},
+  en:{t:"My strategy to review heavy material before a major test:", o:["Comprehensive mind maps and diagrams","Study groups and verbal discussion","Solving practice tests and intensive exercises","Rewriting summaries in my own words"]},
+  fr:{t:"Ma stratégie pour réviser une matière dense avant un examen :", o:["Cartes mentales et schémas complets","Groupes d\u2019étude et discussion orale","Résoudre des examens blancs intensifs","Réécrire les résumés avec mes mots"]}},
+ {styles:['V','A','K','R'],
+  ar:{t:"عند اختيار مصدر تعليمي إضافي (يوتيوب، كتاب، بودكاست):", o:["أفضّل فيديوهات ورسوم توضيحية","أفضّل بودكاست أو شرح صوتي","أفضّل محاكاة أو تجربة تفاعلية","أفضّل مقالًا أو كتابًا مكتوبًا"]},
+  en:{t:"Choosing an extra learning resource (YouTube, book, podcast):", o:["I prefer videos and diagrams","I prefer a podcast or audio explanation","I prefer a simulation or interactive trial","I prefer a written article or book"]},
+  fr:{t:"Pour choisir une ressource supplémentaire (YouTube, livre, podcast) :", o:["Je préfère les vidéos et schémas","Je préfère un podcast ou audio","Je préfère une simulation interactive","Je préfère un article ou livre écrit"]}},
+ {styles:['V','A','K','R'],
+  ar:{t:"في كتابة بحث أو مقال، أفكر بوضوح أكبر عندما:", o:["أرسم مخططًا للأفكار أولًا","أفكر بصوت عالٍ أو أناقش الفكرة","أكتب مسودة سريعة ثم أعدّل عمليًا","أقرأ مصادر متعددة قبل الكتابة"]},
+  en:{t:"Writing a research paper, I think more clearly when I:", o:["Sketch a mind map of ideas first","Think aloud or discuss the idea","Write a quick draft then revise practically","Read multiple sources before writing"]},
+  fr:{t:"Pour rédiger un devoir, je pense plus clairement quand je :", o:["Esquisse d\u2019abord une carte mentale","Réfléchis à voix haute ou discute l\u2019idée","Écris un brouillon rapide puis révise","Lis plusieurs sources avant d\u2019écrire"]}},
+ {styles:['V','A','K','R'],
+  ar:{t:"عند التحضير لمقابلة أو عرض تقديمي مهم:", o:["أجهّز شرائح ورسومًا بصرية قوية","أتدرب على الإلقاء الشفهي بصوت مسموع","أتدرب عمليًا أمام مرآة أو شخص آخر","أكتب نصًا كاملًا وأراجعه"]},
+  en:{t:"Preparing for an important interview or presentation:", o:["I prepare strong slides and visuals","I practice verbal delivery aloud","I practice physically in front of a mirror or person","I write a full script and review it"]},
+  fr:{t:"Pour préparer un entretien ou exposé important :", o:["Je prépare des diapositives visuelles fortes","Je m\u2019entraîne à voix haute","Je m\u2019entraîne devant un miroir ou une personne","J\u2019écris un texte complet et le révise"]}},
+ {styles:['V','A','K','R'],
+  ar:{t:"أكثر ما يرسّخ لدي معلومة على المدى الطويل:", o:["ربطها بصورة ذهنية أو رسم","شرحها لشخص آخر شفهيًا","تطبيقها عمليًا أكثر من مرة","كتابتها وإعادة صياغتها بنفسي"]},
+  en:{t:"What best cements information for me long-term:", o:["Linking it to a mental image or drawing","Explaining it aloud to someone else","Applying it practically more than once","Writing and rephrasing it myself"]},
+  fr:{t:"Ce qui ancre le mieux une information pour moi :", o:["L\u2019associer à une image mentale","L\u2019expliquer oralement à quelqu\u2019un","L\u2019appliquer plusieurs fois en pratique","L\u2019écrire et la reformuler moi-même"]}},
+ {styles:['V','A','K','R'],
+  ar:{t:"في التخطيط لمساري الجامعي/المهني المستقبلي، أميل لجمع معلومات عبر:", o:["إنفوجرافيك ومقارنات بصرية","لقاءات ومقابلات مع مختصين","تجربة ميدانية أو تدريب عملي","قراءة تقارير ومصادر مكتوبة"]},
+  en:{t:"Planning my future university/career path, I gather info via:", o:["Infographics and visual comparisons","Interviews and meetings with specialists","Field experience or practical training","Reading reports and written sources"]},
+  fr:{t:"Pour planifier mon avenir universitaire, je m\u2019informe via :", o:["Infographies et comparaisons visuelles","Entretiens avec des spécialistes","Une expérience de terrain ou stage","Des rapports et sources écrites"]}},
+ {styles:['V','A','K','R'],
+  ar:{t:"عندما أواجه مفهومًا نظريًا معقدًا (فيزياء/فلسفة مثلًا):", o:["أبحث عن رسم أو نموذج يوضّحه","أطلب شرحًا شفهيًا إضافيًا","أبحث عن تجربة أو تطبيق يجسّده","أقرأ عدة تفسيرات مكتوبة"]},
+  en:{t:"Facing a complex theoretical concept (e.g. physics/philosophy):", o:["I look for a diagram or model that illustrates it","I ask for extra verbal explanation","I look for an experiment or application that embodies it","I read multiple written explanations"]},
+  fr:{t:"Face à un concept théorique complexe (physique/philosophie) :", o:["Je cherche un schéma ou modèle","Je demande une explication orale supplémentaire","Je cherche une expérience concrète","Je lis plusieurs explications écrites"]}},
+ {styles:['V','A','K','R'],
+  ar:{t:"طريقتي في إدارة وقت المذاكرة الأسبوعي:", o:["جدول ملوّن مقسّم بصريًا","تذكيرات وتسجيلات صوتية","فترات مذاكرة نشطة مع فواصل حركية","قوائم مهام تفصيلية مكتوبة"]},
+  en:{t:"How I manage my weekly study schedule:", o:["A visually divided, colorful timetable","Voice reminders and recordings","Active study periods with movement breaks","Detailed written task lists"]},
+  fr:{t:"Comment je gère mon planning hebdomadaire de révision :", o:["Un emploi du temps visuel et coloré","Des rappels et enregistrements vocaux","Des périodes actives avec pauses","Des listes de tâches écrites détaillées"]}},
+ {styles:['V','A','K','R'],
+  ar:{t:"في العمل الجماعي على مشروع تخرج أو بحث:", o:["أتولى التصميم والعرض البصري","أتولى العرض والتقديم الشفهي","أتولى الجانب التطبيقي والتنفيذي","أتولى الكتابة والتوثيق"]},
+  en:{t:"In group work on a graduation project or research:", o:["I handle the design and visual presentation","I handle the oral presentation","I handle the practical, hands-on execution","I handle writing and documentation"]},
+  fr:{t:"Dans un projet de fin d\u2019études en groupe :", o:["Je gère le design et la présentation visuelle","Je gère la présentation orale","Je gère l\u2019exécution pratique","Je gère la rédaction et la documentation"]}},
+ {styles:['V','A','K','R'],
+  ar:{t:"أشعر بثقة أكبر في الاختبارات ذات الطابع:", o:["الرسوم البيانية وتحليل الأشكال","الأسئلة الشفهية والمناقشة","الأسئلة التطبيقية وحل المسائل","المقالية والتحليل الكتابي"]},
+  en:{t:"I feel more confident in tests that are:", o:["Chart-based and diagram analysis","Oral questions and discussion","Applied questions and problem-solving","Essay-based and written analysis"]},
+  fr:{t:"Je me sens plus confiant dans les examens de type :", o:["Analyse de graphiques et schémas","Questions orales et discussion","Questions appliquées et résolution de problèmes","Rédaction et analyse écrite"]}},
+ {styles:['V','A','K','R'],
+  ar:{t:"أفضل بيئة أنجز فيها أفضل أداء دراسي:", o:["مساحة منظمة بصريًا بجداول وملصقات","مساحة أستطيع فيها الحديث أو الاستماع بصوت","مساحة مرنة أتحرك فيها بين المهام","مساحة هادئة للقراءة المركّزة"]},
+  en:{t:"My best environment for peak study performance:", o:["A visually organized space with charts and posters","A space where I can speak or listen aloud","A flexible space to move between tasks","A quiet space for focused reading"]},
+  fr:{t:"Mon meilleur environnement pour bien étudier :", o:["Un espace organisé avec graphiques et affiches","Un espace où je peux parler ou écouter","Un espace flexible pour bouger","Un espace calme pour lire"]}},
+ {styles:['V','A','K','R'],
+  ar:{t:"عند مواجهة ضغط اختبارات نهاية الفصل، أدير التوتر بـ:", o:["تصور بصري لخطة الإنجاز","التحدث مع شخص داعم","نشاط بدني يخفف التوتر","كتابة خطة مذاكرة مفصّلة"]},
+  en:{t:"Facing end-of-term exam pressure, I manage stress by:", o:["Visualizing a completion plan","Talking to a supportive person","Physical activity to relieve tension","Writing a detailed study plan"]},
+  fr:{t:"Face au stress des examens de fin de trimestre, je gère par :", o:["Visualiser un plan d\u2019achèvement","Parler à une personne de confiance","Une activité physique pour relâcher la tension","Écrire un plan de révision détaillé"]}},
+ {styles:['V','A','K','R'],
+  ar:{t:"عند اتخاذ قرار مهم (كاختيار التخصص الجامعي)، أعتمد على:", o:["مقارنات بصرية ورسوم بيانية للخيارات","نقاش مطوّل مع أشخاص موثوقين","تجربة عملية أو زيارة ميدانية للتخصص","قراءة تقارير وأبحاث مفصّلة"]},
+  en:{t:"Making a major decision (like choosing a university major), I rely on:", o:["Visual comparisons and charts of options","Extended discussion with trusted people","A hands-on trial or field visit related to the major","Reading detailed reports and research"]},
+  fr:{t:"Pour une décision importante (choix de filière), je m\u2019appuie sur :", o:["Des comparaisons visuelles des options","Une longue discussion avec des personnes de confiance","Une visite de terrain liée à la filière","La lecture de rapports détaillés"]}}
+]
+});
+
+for (const key in QBANKS){
+  STAGES_UI.forEach(s=>{ if(s.bank===key) s.questionCount = QBANKS[key].length; });
+  FLAT_GRADES.forEach(g=>{ if(g.bank===key) g.questionCount = QBANKS[key].length; });
+}
+</script>
+<script>
+/* ============================================================
+   مقياس المهارات المعرفية (غير تشخيصي) — فئتان: استدلال منطقي (L) ولفظي/عددي (N)
+   ============================================================ */
+const COG_BANKS = {
+young: [
+ {cat:'L', correct:0, ar:{t:"دائرة، مربع، دائرة، مربع، ...ماذا بعد؟", o:["دائرة","مثلث","نجمة","مربع"]},
+  en:{t:"Circle, square, circle, square, ... what's next?", o:["Circle","Triangle","Star","Square"]},
+  fr:{t:"Cercle, carré, cercle, carré, ... et ensuite ?", o:["Cercle","Triangle","Étoile","Carré"]}},
+ {cat:'L', correct:2, ar:{t:"أي كلمة مختلفة عن البقية؟", o:["تفاحة","موزة","سيارة","برتقالة"]},
+  en:{t:"Which word doesn't belong?", o:["Apple","Banana","Car","Orange"]},
+  fr:{t:"Quel mot ne va pas avec les autres ?", o:["Pomme","Banane","Voiture","Orange"]}},
+ {cat:'L', correct:1, ar:{t:"٢، ٤، ٦، ٨، ...ما هو التالي؟", o:["٩","١٠","١٢","٨"]},
+  en:{t:"2, 4, 6, 8, ... what comes next?", o:["9","10","12","8"]},
+  fr:{t:"2, 4, 6, 8, ... quel est le suivant ?", o:["9","10","12","8"]}},
+ {cat:'N', correct:0, ar:{t:"عكس كلمة \"كبير\":", o:["صغير","طويل","سريع","جميل"]},
+  en:{t:"Opposite of \"big\":", o:["Small","Tall","Fast","Pretty"]},
+  fr:{t:"Le contraire de « grand » :", o:["Petit","Haut","Rapide","Joli"]}},
+ {cat:'N', correct:0, ar:{t:"٣ تفاحات + ٢ تفاحات = ؟", o:["٥","٤","٦","٣"]},
+  en:{t:"3 apples + 2 apples = ?", o:["5","4","6","3"]},
+  fr:{t:"3 pommes + 2 pommes = ?", o:["5","4","6","3"]}},
+ {cat:'N', correct:1, ar:{t:"أي من هذه فاكهة؟", o:["كرسي","تفاحة","سيارة","كتاب"]},
+  en:{t:"Which of these is a fruit?", o:["Chair","Apple","Car","Book"]},
+  fr:{t:"Lequel est un fruit ?", o:["Chaise","Pomme","Voiture","Livre"]}}
+],
+middle: [
+ {cat:'L', correct:2, ar:{t:"٥، ١٠، ١٥، ٢٠، ...ما هو التالي؟", o:["٢٢","٢١","٢٥","٣٠"]},
+  en:{t:"5, 10, 15, 20, ... what comes next?", o:["22","21","25","30"]},
+  fr:{t:"5, 10, 15, 20, ... quel est le suivant ?", o:["22","21","25","30"]}},
+ {cat:'L', correct:0, ar:{t:"يد : أصابع :: قدم : ؟", o:["أصابع القدم","حذاء","كعب","ساق"]},
+  en:{t:"Hand : fingers :: foot : ?", o:["Toes","Shoe","Heel","Leg"]},
+  fr:{t:"Main : doigts :: pied : ?", o:["Orteils","Chaussure","Talon","Jambe"]}},
+ {cat:'L', correct:3, ar:{t:"أي كلمة مختلفة عن البقية؟", o:["مثلث","مربع","دائرة","أسد"]},
+  en:{t:"Which word doesn't belong?", o:["Triangle","Square","Circle","Lion"]},
+  fr:{t:"Quel mot ne va pas avec les autres ?", o:["Triangle","Carré","Cercle","Lion"]}},
+ {cat:'N', correct:1, ar:{t:"عكس كلمة \"سريع\":", o:["قوي","بطيء","خفيف","هادئ"]},
+  en:{t:"Opposite of \"fast\":", o:["Strong","Slow","Light","Calm"]},
+  fr:{t:"Le contraire de « rapide » :", o:["Fort","Lent","Léger","Calme"]}},
+ {cat:'N', correct:1, ar:{t:"١٢ ÷ ٣ = ؟", o:["٣","٤","٦","٥"]},
+  en:{t:"12 ÷ 3 = ?", o:["3","4","6","5"]},
+  fr:{t:"12 ÷ 3 = ?", o:["3","4","6","5"]}},
+ {cat:'N', correct:0, ar:{t:"مرادف كلمة \"سعيد\":", o:["فرح","حزين","غاضب","خائف"]},
+  en:{t:"Synonym of \"happy\":", o:["Joyful","Sad","Angry","Afraid"]},
+  fr:{t:"Synonyme de « heureux » :", o:["Joyeux","Triste","Fâché","Effrayé"]}}
+],
+older: [
+ {cat:'L', correct:1, ar:{t:"٢، ٦، ١٨، ٥٤، ...ما هو التالي؟ (×٣ في كل مرة)", o:["١٠٨","١٦٢","٢١٦","٨١"]},
+  en:{t:"2, 6, 18, 54, ... what's next? (×3 each time)", o:["108","162","216","81"]},
+  fr:{t:"2, 6, 18, 54, ... suivant ? (×3 à chaque fois)", o:["108","162","216","81"]}},
+ {cat:'L', correct:0, ar:{t:"كاتب : كتاب :: رسام : ؟", o:["لوحة","فرشاة","متحف","لون"]},
+  en:{t:"Writer : book :: painter : ?", o:["Painting","Brush","Museum","Color"]},
+  fr:{t:"Écrivain : livre :: peintre : ?", o:["Tableau","Pinceau","Musée","Couleur"]}},
+ {cat:'L', correct:0, ar:{t:"إذا كان أ أكبر من ب، وب أكبر من ج، فإن:", o:["أ أكبر من ج","ج أكبر من أ","أ يساوي ج","لا يمكن المقارنة"]},
+  en:{t:"If A > B, and B > C, then:", o:["A > C","C > A","A = C","Cannot compare"]},
+  fr:{t:"Si A > B, et B > C, alors :", o:["A > C","C > A","A = C","Impossible à comparer"]}},
+ {cat:'N', correct:1, ar:{t:"عكس كلمة \"متفائل\":", o:["واقعي","متشائم","هادئ","جاد"]},
+  en:{t:"Opposite of \"optimistic\":", o:["Realistic","Pessimistic","Calm","Serious"]},
+  fr:{t:"Le contraire d\u2019« optimiste » :", o:["Réaliste","Pessimiste","Calme","Sérieux"]}},
+ {cat:'N', correct:0, ar:{t:"١٥٪ من ٢٠٠ = ؟", o:["٣٠","٢٠","٤٠","١٥"]},
+  en:{t:"15% of 200 = ?", o:["30","20","40","15"]},
+  fr:{t:"15 % de 200 = ?", o:["30","20","40","15"]}},
+ {cat:'N', correct:0, ar:{t:"مرادف كلمة \"بارع\":", o:["ماهر","ضعيف","بطيء","جديد"]},
+  en:{t:"Synonym of \"skilled\":", o:["Proficient","Weak","Slow","New"]},
+  fr:{t:"Synonyme de « habile » :", o:["Compétent","Faible","Lent","Nouveau"]}}
+]
+};
+const COG_CAT_META = {
+  L:{ ar:'الاستدلال المنطقي', en:'Logical Reasoning', fr:'Raisonnement logique' },
+  N:{ ar:'المهارات اللفظية والعددية', en:'Verbal & Numerical Skills', fr:'Compétences verbales et numériques' }
+};
+const COG_TIPS = {
+  L:{ ar:["شجّعه على ألعاب الألغاز والتركيب (بازل، سودوكو مبسّط، الشطرنج).","اطرح عليه أسئلة \"ماذا لو\" لتنمية التفكير المنطقي.","ناقشا معًا أخطاء بسيطة ليكتشف السبب بنفسه بدل إعطائه الحل مباشرة."],
+    en:["Encourage puzzle and building games (jigsaw, simple sudoku, chess).","Ask \"what if\" questions to build logical thinking.","Discuss simple mistakes together so they discover the reason themselves."],
+    fr:["Encouragez les jeux de puzzle et construction (sudoku simple, échecs).","Posez des questions « et si » pour développer la logique.","Discutez des erreurs ensemble pour qu\u2019il découvre la raison lui-même."]},
+  N:{ ar:["اجعل القراءة اليومية عادة ثابتة لتوسيع المفردات.","العب معه ألعاب كلمات (تكوين كلمات، مرادفات وأضداد).","اربط الأرقام بمواقف يومية (التسوق، الطبخ) لتقوية الحس العددي."],
+    en:["Make daily reading a steady habit to build vocabulary.","Play word games together (word building, synonyms/antonyms).","Link numbers to daily situations (shopping, cooking) to build number sense."],
+    fr:["Faites de la lecture quotidienne une habitude pour enrichir le vocabulaire.","Jouez à des jeux de mots ensemble (synonymes/antonymes).","Reliez les chiffres à des situations quotidiennes (courses, cuisine)."]}
+};
+function tierForBank(bankKey){
+  if(bankKey==='kg' || bankKey==='primaryLower') return 'young';
+  if(bankKey==='primaryUpper' || bankKey==='intermediate') return 'middle';
+  return 'older';
+}
+</script>
+<script>
+/* ============================================================
+   حالة التطبيق ومنطق التشغيل
+   ============================================================ */
+let state = { division:null, branch:null, gradeKey:null, bankKey:null, section:null, qIndex:0, answers:[], student:{} };
+let lastResult = null;
+function el(id){ return document.getElementById(id); }
+function esc(s){ return (s||'').toString().replace(/[<>&"]/g, c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c])); }
+
+function fillSelect(selectEl, items, lang){
+  selectEl.innerHTML = '';
+  items.forEach(it=>{
+    const o = document.createElement('option');
+    o.value = it.key; o.textContent = it[lang];
+    selectEl.appendChild(o);
+  });
+}
+function getStageLabel(gradeKey){
+  const g = getGradeObj(gradeKey);
+  const stage = STAGES_UI.find(s=>s.key===g.stageKey);
+  return stage[currentLang];
+}
+
+/* ---------- شاشة اختيار نوع المقياس ---------- */
+el('modeCompassCard').onclick = ()=>{ currentMode='compass'; el('modeCompassCard').classList.add('active'); el('modeCognitiveCard').classList.remove('active'); };
+el('modeCognitiveCard').onclick = ()=>{ currentMode='cognitive'; el('modeCognitiveCard').classList.add('active'); el('modeCompassCard').classList.remove('active'); };
+el('modeContinueBtn').onclick = ()=>{
+  el('screenMode').classList.add('hidden');
+  el('screenIntro').classList.remove('hidden');
+  el('screenIntro').classList.add('screen-enter');
+};
+el('backToModeBtn').onclick = ()=>{
+  el('screenIntro').classList.add('hidden');
+  el('screenMode').classList.remove('hidden');
+  el('screenMode').classList.add('screen-enter');
+};
+
+/* ---------- القوائم المنسدلة ---------- */
+function initSelectors(){
+  fillSelect(el('division'), DIVISIONS, currentLang);
+  state.division = DIVISIONS[0].key;
+  fillSelect(el('branch'), BRANCHES, currentLang);
+  state.branch = BRANCHES[0].key;
+  fillSelect(el('gradeSel'), FLAT_GRADES, currentLang);
+  state.gradeKey = FLAT_GRADES[0].key;
+  state.bankKey = FLAT_GRADES[0].bank;
+  fillSelect(el('sectionSel'), SECTIONS, currentLang);
+  state.section = SECTIONS[0].key;
+
+  el('division').onchange = ()=>{ state.division = el('division').value; checkReady(); };
+  el('branch').onchange = ()=>{ state.branch = el('branch').value; checkReady(); };
+  el('gradeSel').onchange = ()=>{
+    state.gradeKey = el('gradeSel').value;
+    state.bankKey = getGradeObj(state.gradeKey).bank;
+    checkReady();
+  };
+  el('sectionSel').onchange = ()=>{ state.section = el('sectionSel').value; checkReady(); };
+}
+
+function checkReady(){
+  const ok = el('studentName').value.trim().length>1 && state.gradeKey;
+  el('startBtn').disabled = !ok;
+}
+el('studentName').addEventListener('input', checkReady);
+el('parentPhone').addEventListener('input', function(){ this.value = this.value.replace(/[^0-9]/g,''); });
+
+/* ---------- بدء الاختبار ---------- */
+el('startBtn').onclick = ()=>{
+  const grade = getGradeObj(state.gradeKey);
+  const section = SECTIONS.find(s=>s.key===state.section) || SECTIONS[0];
+  const division = DIVISIONS.find(d=>d.key===state.division);
+  const branch = BRANCHES.find(b=>b.key===state.branch);
+
+  state.student = {
+    name: el('studentName').value.trim().slice(0,60),
+    grade: grade[currentLang],
+    section: section[currentLang],
+    parentName: el('parentName').value.trim().slice(0,60),
+    parentPhone: el('parentPhone').value.trim().slice(0,15),
+    division: division[currentLang],
+    branch: branch[currentLang]
+  };
+  state.qIndex = 0;
+  const bank = currentMode==='compass' ? QBANKS[state.bankKey] : COG_BANKS[tierForBank(state.bankKey)];
+  state.answers = new Array(bank.length).fill(null);
+  el('screenIntro').classList.add('hidden');
+  el('screenQuiz').classList.remove('hidden');
+  el('screenQuiz').classList.add('screen-enter');
+  el('progressWrap').classList.remove('hidden');
+  renderQuestion();
+};
+
+function activeBank(){
+  return currentMode==='compass' ? QBANKS[state.bankKey] : COG_BANKS[tierForBank(state.bankKey)];
+}
+
+function renderQuestion(){
+  const bank = activeBank();
+  const q = bank[state.qIndex];
+  el('qMeta').textContent = I18N[currentLang].questionOf(state.qIndex+1, bank.length, getStageLabel(state.gradeKey));
+  el('qText').textContent = q[currentLang].t;
+  const optWrap = el('qOptions');
+  optWrap.innerHTML = '';
+  q[currentLang].o.forEach((optText, i)=>{
+    const opt = document.createElement('div');
+    opt.className = 'option' + (state.answers[state.qIndex]===i ? ' selected':'');
+    opt.innerHTML = `<span class="dot"></span><span></span>`;
+    opt.querySelector('span:last-child').textContent = optText;
+    opt.onclick = ()=>{ state.answers[state.qIndex] = i; renderQuestion(); };
+    optWrap.appendChild(opt);
+  });
+  el('prevBtn').disabled = state.qIndex===0;
+  el('nextBtn').disabled = state.answers[state.qIndex]===null;
+  el('nextBtn').textContent = (state.qIndex===bank.length-1) ? I18N[currentLang].finish : I18N[currentLang].next;
+  updateProgress();
+}
+
+function computeCounts(){
+  const bank = activeBank();
+  if(currentMode==='compass'){
+    const counts = {V:0,A:0,K:0,R:0};
+    state.answers.forEach((ansIdx, qi)=>{ if(ansIdx===null) return; counts[bank[qi].styles[ansIdx]]++; });
+    return counts;
+  } else {
+    const correct = {L:0,N:0}, seen = {L:0,N:0};
+    state.answers.forEach((ansIdx, qi)=>{
+      const q = bank[qi]; seen[q.cat]++;
+      if(ansIdx===null) return;
+      if(ansIdx===q.correct) correct[q.cat]++;
+    });
+    return { correct, seen };
+  }
+}
+
+function updateProgress(){
+  const total = activeBank().length;
+  const done = state.answers.filter(a=>a!==null).length;
+  el('progressFill').style.width = (done/total*100)+'%';
+  el('progressLabel').textContent = `${done} / ${total}`;
+  const circumference = 125.6;
+  el('ringFg').style.strokeDashoffset = circumference - (done/total*circumference);
+}
+
+el('prevBtn').onclick = ()=>{ if(state.qIndex>0){ state.qIndex--; renderQuestion(); } };
+el('nextBtn').onclick = ()=>{
+  const bank = activeBank();
+  if(state.qIndex < bank.length-1){ state.qIndex++; renderQuestion(); }
+  else { showResult(); }
+};
+
+function showResult(){
+  el('screenQuiz').classList.add('hidden');
+  el('progressWrap').classList.add('hidden');
+  el('screenResult').classList.remove('hidden');
+  el('screenResult').classList.add('screen-enter');
+
+  if(currentMode==='compass'){
+    const counts = computeCounts();
+    const total = Object.values(counts).reduce((a,b)=>a+b,0) || 1;
+    const pct = {}; Object.keys(counts).forEach(s=> pct[s] = Math.round(counts[s]/total*100));
+    const sorted = Object.entries(pct).sort((a,b)=>b[1]-a[1]);
+    lastResult = { mode:'compass', student: state.student, gradeKey: state.gradeKey, bankKey: state.bankKey,
+      counts, pct, dominant: sorted[0][0], secondary: sorted[1][0], timestamp: new Date().toISOString() };
+  } else {
+    const { correct, seen } = computeCounts();
+    const pct = {}; Object.keys(correct).forEach(c=> pct[c] = seen[c] ? Math.round(correct[c]/seen[c]*100) : 0);
+    const sorted = Object.entries(pct).sort((a,b)=>b[1]-a[1]);
+    lastResult = { mode:'cognitive', student: state.student, gradeKey: state.gradeKey, bankKey: state.bankKey,
+      correct, seen, pct, dominant: sorted[0][0], secondary: sorted[1][0], timestamp: new Date().toISOString() };
+  }
+  renderResult();
+  spawnConfetti();
+}
+
+function renderResult(){
+  if(!lastResult) return;
+  const r = lastResult;
+  const L = I18N[currentLang];
+
+  el('resName').textContent = r.student.name || '—';
+  el('resMeta').textContent = `${getStageLabel(r.gradeKey)} — ${r.student.grade} (${r.student.section}) · ${r.student.division} · ${r.student.branch}`;
+  el('printHTitle').textContent = L.title;
+  el('printHSub').textContent = L.printSub;
+  el('printFooter').textContent = `${L.footer} · ${new Date(r.timestamp).toLocaleDateString(currentLang==='ar'?'ar-SA':(currentLang==='fr'?'fr-FR':'en-US'))}`;
+
+  if(r.mode==='compass'){
+    el('tResultEyebrow').textContent = L.resultEyebrow;
+    el('compassBigWrap').classList.remove('hidden');
+    el('cogDisclaimer').classList.add('hidden');
+
+    let x=0,y=0;
+    Object.entries(r.counts).forEach(([s,c])=>{ const rad = STYLE_META[s].angle*Math.PI/180; x+=c*Math.cos(rad); y+=c*Math.sin(rad); });
+    const angle = Math.atan2(y,x)*180/Math.PI;
+    el('bigNeedle').style.transform = `rotate(${angle}deg)`;
+    ['V','A','K','R'].forEach(s=>{ el('lbl'+s).textContent = STYLE_META[s][currentLang]; });
+
+    const badge = el('domBadge');
+    badge.style.background = STYLE_META[r.dominant].color;
+    badge.textContent = L.dominantBadge(styleName(r.dominant), r.pct[r.dominant], styleName(r.secondary), r.pct[r.secondary]);
+
+    const sorted = Object.entries(r.pct).sort((a,b)=>b[1]-a[1]);
+    const barsWrap = el('bars'); barsWrap.innerHTML = '';
+    sorted.forEach(([s,p])=>{
+      const row = document.createElement('div'); row.className='barrow';
+      row.innerHTML = `<span></span><div class="track"><div class="fill" style="background:${STYLE_META[s].color}"></div></div><span>${p}%</span>`;
+      row.querySelector('span').textContent = STYLE_META[s][currentLang];
+      barsWrap.appendChild(row);
+      requestAnimationFrame(()=>{ row.querySelector('.fill').style.width = p+'%'; });
+    });
+
+    const dom=r.dominant, sec=r.secondary;
+    el('panel-parent').innerHTML =
+      `<h4>${L.tabParent} — ${styleName(dom)}</h4><ul>${RECS[dom].parent[currentLang].map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+       <h4>${styleName(sec)}</h4><ul>${RECS[sec].parent[currentLang].slice(0,2).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+    el('panel-study').innerHTML = `<h4>${esc(r.student.name||'')}</h4><ul>${STUDY_TIPS[dom][currentLang].map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+    el('tabParent').textContent = L.tabParent; el('tabStudy').textContent = L.tabStudy;
+  } else {
+    el('tResultEyebrow').textContent = L.resultEyebrowCog;
+    el('compassBigWrap').classList.add('hidden');
+    const cd = el('cogDisclaimer'); cd.classList.remove('hidden'); cd.textContent = L.cogDisclaimer;
+
+    const badge = el('domBadge');
+    badge.style.background = 'var(--blue)';
+    badge.textContent = L.cogBadge(COG_CAT_META[r.dominant][currentLang], r.pct[r.dominant]);
+
+    const sorted = Object.entries(r.pct).sort((a,b)=>b[1]-a[1]);
+    const barsWrap = el('bars'); barsWrap.innerHTML = '';
+    const catColor = {L:'var(--v-color)', N:'var(--gold)'};
+    sorted.forEach(([c,p])=>{
+      const row = document.createElement('div'); row.className='barrow';
+      row.innerHTML = `<span></span><div class="track"><div class="fill" style="background:${catColor[c]}"></div></div><span>${p}%</span>`;
+      row.querySelector('span').textContent = COG_CAT_META[c][currentLang];
+      barsWrap.appendChild(row);
+      requestAnimationFrame(()=>{ row.querySelector('.fill').style.width = p+'%'; });
+    });
+
+    const dom=r.dominant, sec=r.secondary;
+    el('panel-parent').innerHTML =
+      `<h4>${L.tabParent} — ${COG_CAT_META[dom][currentLang]}</h4><ul>${COG_TIPS[dom][currentLang].map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+    el('panel-study').innerHTML =
+      `<h4>${COG_CAT_META[sec][currentLang]}</h4><ul>${COG_TIPS[sec][currentLang].map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+    el('tabParent').textContent = L.tabParent; el('tabStudy').textContent = COG_CAT_META[sec][currentLang];
+  }
+  el('syncStatus').className = 'status hidden no-print';
+}
+
+function spawnConfetti(){
+  const colors = ['#3AB1DB','#C99A3C','#2E9E6B','#8B5FBF','#005499'];
+  const host = el('resultExportArea');
+  for(let i=0;i<18;i++){
+    const d = document.createElement('div'); d.className='confetti-dot';
+    const size = 6+Math.random()*6;
+    d.style.width=size+'px'; d.style.height=size+'px';
+    d.style.background = colors[Math.floor(Math.random()*colors.length)];
+    d.style.left = (10+Math.random()*80)+'%'; d.style.top = (20+Math.random()*20)+'%';
+    d.style.animationDelay = (Math.random()*0.4)+'s';
+    host.appendChild(d);
+    setTimeout(()=>d.remove(), 1400);
+  }
+}
+
+document.querySelectorAll('.tab').forEach(tab=>{
+  tab.onclick = ()=>{
+    document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+    document.querySelectorAll('.tabpanel').forEach(p=>p.classList.remove('active'));
+    tab.classList.add('active');
+    el('panel-'+tab.dataset.tab).classList.add('active');
+  };
+});
+</script>
+<script>
+/* ---------- حفظ في قاعدة البيانات (مع رمز أمان بسيط) ---------- */
+el('saveBtn').onclick = async ()=>{
+  const status = el('syncStatus');
+  status.className = 'status pending no-print';
+  status.textContent = I18N[currentLang].savingLocal;
+
+  const local = JSON.parse(localStorage.getItem('dina_compass_results') || '[]');
+  local.push(lastResult);
+  localStorage.setItem('dina_compass_results', JSON.stringify(local));
+
+  if(!CONFIG.SCRIPT_URL || CONFIG.SCRIPT_URL.includes('PASTE_YOUR')){
+    status.className = 'status pending no-print';
+    status.textContent = I18N[currentLang].savedLocalOnly;
+    return;
+  }
+  try{
+    const resp = await fetch(CONFIG.SCRIPT_URL, {
+      method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'},
+      body: JSON.stringify({ ...lastResult, token: CONFIG.APP_TOKEN })
+    });
+    let body = null;
+    try{ body = await resp.json(); }catch(_e){ /* استجابة غير قابلة للقراءة بسبب CORS — نفترض النجاح */ }
+    if(body && body.ok === false && body.error === 'duplicate'){
+      status.className = 'status pending no-print';
+      status.textContent = I18N[currentLang].savedDuplicate;
+    } else if(body && body.ok === false){
+      status.className = 'status err no-print';
+      status.textContent = I18N[currentLang].savedErr;
+    } else {
+      status.className = 'status ok no-print';
+      status.textContent = I18N[currentLang].savedOk;
+    }
+  }catch(err){
+    status.className = 'status err no-print';
+    status.textContent = I18N[currentLang].savedErr;
+  }
+};
+
+/* ---------- واتساب ---------- */
+el('waBtn').onclick = ()=>{
+  const r = lastResult;
+  let phone = (state.student.parentPhone || '').replace(/[^0-9]/g,'');
+  if(phone.startsWith('0')) phone = '966' + phone.slice(1);
+  else if(!phone.startsWith('966')) phone = '966' + phone;
+
+  const L = I18N[currentLang];
+  let body;
+  if(r.mode==='compass'){
+    body = `🎯 ${L.waDominant}: ${styleName(r.dominant)} (${r.pct[r.dominant]}%)\n🔹 ${L.waSecondary}: ${styleName(r.secondary)} (${r.pct[r.secondary]}%)\n\n💡 ${L.waTip}: ${RECS[r.dominant].parent[currentLang][0]}`;
+  } else {
+    body = `🧩 ${COG_CAT_META[r.dominant][currentLang]}: ${r.pct[r.dominant]}%\n🔹 ${COG_CAT_META[r.secondary][currentLang]}: ${r.pct[r.secondary]}%\n\n💡 ${L.waTip}: ${COG_TIPS[r.dominant][currentLang][0]}`;
+  }
+  const msg = `${L.waMsgIntro(state.student.parentName)}\n${L.waMsgResult(state.student.name)}\n\n${body}\n\n${L.waFooter(state.student.branch)}`;
+  window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, '_blank');
+};
+
+el('imgBtn').onclick = ()=>{
+  html2canvas(el('resultExportArea'), {backgroundColor:'#ffffff', scale:2}).then(canvas=>{
+    const link = document.createElement('a');
+    link.download = `dina-compass-${(state.student.name||'result').replace(/[^\p{L}\p{N}]+/gu,'-')}.png`;
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+  });
+};
+el('printBtn').onclick = ()=> window.print();
+
+el('restartBtn').onclick = ()=>{
+  el('screenResult').classList.add('hidden');
+  el('screenMode').classList.remove('hidden');
+  el('screenMode').classList.add('screen-enter');
+  ['studentName','parentName','parentPhone'].forEach(id=> el(id).value='');
+  state.answers = []; state.qIndex = 0;
+  checkReady();
+};
+
+/* ---------- تبديل اللغة (عربي/إنجليزي/فرنسي) ---------- */
+function applyI18n(){
+  const L = I18N[currentLang];
+  document.getElementById('htmlRoot').dir = L.dir;
+  document.getElementById('htmlRoot').lang = currentLang;
+  ['Ar','En','Fr'].forEach(code=>{
+    el('lang'+code).classList.toggle('active-lang', code.toLowerCase()===currentLang);
+  });
+
+  el('tTitle').textContent = L.title; el('tTagline').textContent = L.tagline;
+  el('tModeEyebrow').textContent = L.modeEyebrow; el('tModeTitle').textContent = L.modeTitle;
+  el('tModeCompassName').textContent = L.modeCompassName; el('tModeCompassDesc').textContent = L.modeCompassDesc;
+  el('tModeCogName').textContent = L.modeCogName; el('tModeCogDesc').textContent = L.modeCogDesc;
+  el('modeContinueBtn').textContent = L.modeContinue;
+
+  el('tStep1').textContent = L.step1; el('tStep1Title').textContent = L.step1Title; el('tStep1Sub').textContent = L.step1Sub;
+  el('tStep2').textContent = L.step2; el('tStep2Title').textContent = L.step2Title;
+  el('lblDivision').textContent = L.division; el('lblBranch').textContent = L.branch;
+  el('lblGrade').textContent = L.grade; el('lblSection').textContent = L.section;
+  el('lblStudentName').textContent = L.studentName; el('studentName').placeholder = L.studentNamePh;
+  el('lblParentName').textContent = L.parentName; el('parentName').placeholder = L.parentNamePh;
+  el('lblParentPhone').textContent = L.parentPhone; el('phoneHint').innerHTML = L.phoneHint;
+  el('startBtn').textContent = L.startBtn;
+  el('prevBtn').textContent = L.prev;
+  el('tSave').textContent = L.save; el('tWa').textContent = L.wa; el('tImg').textContent = L.img;
+  el('tPrint').textContent = L.print; el('tRestart').textContent = L.restart;
+  el('tFooter').textContent = L.footer;
+
+  const divVal = el('division').value, gradeVal = el('gradeSel').value, sectionVal = el('sectionSel').value, branchVal = el('branch').value;
+  fillSelect(el('division'), DIVISIONS, currentLang); el('division').value = divVal || DIVISIONS[0].key;
+  fillSelect(el('branch'), BRANCHES, currentLang); el('branch').value = branchVal || BRANCHES[0].key;
+  fillSelect(el('gradeSel'), FLAT_GRADES, currentLang); el('gradeSel').value = gradeVal || FLAT_GRADES[0].key;
+  fillSelect(el('sectionSel'), SECTIONS, currentLang); el('sectionSel').value = sectionVal || SECTIONS[0].key;
+
+  if(!el('screenQuiz').classList.contains('hidden')) renderQuestion();
+  if(!el('screenResult').classList.contains('hidden')) renderResult();
+}
+['Ar','En','Fr'].forEach(code=>{
+  el('lang'+code).onclick = ()=>{ currentLang = code.toLowerCase(); applyI18n(); };
+});
+
+/* ---------- تشغيل أولي ---------- */
+initSelectors();
+applyI18n();
+checkReady();
+</script>
+</body>
+</html>
