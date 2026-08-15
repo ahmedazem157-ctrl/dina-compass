@@ -383,7 +383,7 @@ const I18N = {
     finish:'عرض النتيجة ✓',
     resultEyebrow:'نتيجة بوصلة دينا للتعلّم', resultEyebrowCog:'نتيجة مقياس المهارات المعرفية',
     printSub:'تقرير نتيجة الطالب لولي الأمر',
-    save:'حفظ النتيجة في قاعدة البيانات', wa:'إرسال ملخص واتساب لولي الأمر',
+    save:'إعادة محاولة الحفظ', wa:'إرسال ملخص واتساب لولي الأمر',
     img:'حفظ كصورة', print:'طباعة التقرير', restart:'اختبار جديد',
     tabParent:'لولي الأمر', tabStudy:'أسلوب المذاكرة الأمثل',
     footer:'بوصلة دينا للتعلّم — أداة داخلية لمدارس دينا · جميع المراحل من رياض الأطفال إلى الثانوي',
@@ -410,7 +410,7 @@ const I18N = {
     finish:'View Result ✓',
     resultEyebrow:'Dina Learning Compass Result', resultEyebrowCog:'Cognitive Skills Practice Result',
     printSub:'Student result report for parents',
-    save:'Save to Database', wa:'Send WhatsApp Summary to Parent',
+    save:'Retry Save', wa:'Send WhatsApp Summary to Parent',
     img:'Save as Image', print:'Print Report', restart:'New Assessment',
     tabParent:'For Parents', tabStudy:'Optimal Study Method',
     footer:'Dina Learning Compass — internal tool for Dina Schools · all stages from kindergarten to secondary',
@@ -437,7 +437,7 @@ const I18N = {
     finish:'Voir le résultat ✓',
     resultEyebrow:'Résultat — Boussole Dina', resultEyebrowCog:'Résultat — Aptitudes cognitives',
     printSub:'Rapport de résultat pour les parents',
-    save:'Enregistrer dans la base de données', wa:'Envoyer le résumé WhatsApp au parent',
+    save:'Réessayer l\u2019enregistrement', wa:'Envoyer le résumé WhatsApp au parent',
     img:'Enregistrer en image', print:'Imprimer le rapport', restart:'Nouvelle évaluation',
     tabParent:'Pour les parents', tabStudy:'Méthode d\u2019étude optimale',
     footer:'Boussole d\u2019apprentissage Dina — outil interne des écoles Dina · tous niveaux, de la maternelle au lycée',
@@ -1030,6 +1030,7 @@ function showResult(){
   }
   renderResult();
   spawnConfetti();
+  syncResultToDatabase(); // حفظ تلقائي فور ظهور النتيجة، دون انتظار ضغط الزر
 }
 
 function renderResult(){
@@ -1129,9 +1130,10 @@ document.querySelectorAll('.tab').forEach(tab=>{
 });
 </script>
 <script>
-/* ---------- حفظ في قاعدة البيانات (مع رمز أمان بسيط) ---------- */
-el('saveBtn').onclick = async ()=>{
+/* ---------- حفظ في قاعدة البيانات (تلقائي عند ظهور النتيجة + زر لإعادة المحاولة يدويًا) ---------- */
+async function syncResultToDatabase(){
   const status = el('syncStatus');
+  status.classList.remove('hidden');
   status.className = 'status pending no-print';
   status.textContent = I18N[currentLang].savingLocal;
 
@@ -1165,7 +1167,8 @@ el('saveBtn').onclick = async ()=>{
     status.className = 'status err no-print';
     status.textContent = I18N[currentLang].savedErr;
   }
-};
+}
+el('saveBtn').onclick = ()=> syncResultToDatabase();
 
 /* ---------- واتساب ---------- */
 el('waBtn').onclick = ()=>{
