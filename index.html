@@ -300,7 +300,6 @@ input:focus,select:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 
     <div class="print-footer" id="printFooter"></div>
 
     <div class="actions no-print">
-      <button class="btn btn-gold" id="saveBtn">💾 <span id="tSave">حفظ النتيجة في قاعدة البيانات</span></button>
       <button class="btn btn-wa" id="waBtn">📱 <span id="tWa">إرسال ملخص واتساب لولي الأمر</span></button>
       <button class="btn btn-outline" id="imgBtn">⬇️ <span id="tImg">حفظ كصورة</span></button>
       <button class="btn btn-outline" id="printBtn">🖨️ <span id="tPrint">طباعة التقرير</span></button>
@@ -1130,7 +1129,7 @@ document.querySelectorAll('.tab').forEach(tab=>{
 });
 </script>
 <script>
-/* ---------- حفظ في قاعدة البيانات (تلقائي عند ظهور النتيجة + زر لإعادة المحاولة يدويًا) ---------- */
+/* ---------- حفظ تلقائي في قاعدة البيانات (يُستدعى مباشرة عند ضغط زر "عرض النتيجة") ---------- */
 async function syncResultToDatabase(){
   const status = el('syncStatus');
   status.classList.remove('hidden');
@@ -1146,13 +1145,17 @@ async function syncResultToDatabase(){
     status.textContent = I18N[currentLang].savedLocalOnly;
     return;
   }
+
+  const payload = JSON.stringify({ ...lastResult, token: CONFIG.APP_TOKEN });
+
+  // المحاولة الأولى: طلب عادي لقراءة الاستجابة (يتيح رسائل دقيقة مثل "مكرر")
   try{
     const resp = await fetch(CONFIG.SCRIPT_URL, {
       method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'},
-      body: JSON.stringify({ ...lastResult, token: CONFIG.APP_TOKEN })
+      body: payload
     });
     let body = null;
-    try{ body = await resp.json(); }catch(_e){ /* استجابة غير قابلة للقراءة بسبب CORS — نفترض النجاح */ }
+    try{ body = await resp.json(); }catch(_e){ /* استجابة غير قابلة للقراءة، سنتحقق بمحاولة احتياطية أدناه فقط عند الفشل الكامل */ }
     if(body && body.ok === false && body.error === 'duplicate'){
       status.className = 'status pending no-print';
       status.textContent = I18N[currentLang].savedDuplicate;
@@ -1163,12 +1166,25 @@ async function syncResultToDatabase(){
       status.className = 'status ok no-print';
       status.textContent = I18N[currentLang].savedOk;
     }
+    return;
   }catch(err){
+    // يحدث أحيانًا بسبب إعادة توجيه Apps Script الداخلية التي تمنع قراءة المتصفح للاستجابة،
+    // رغم أن الكتابة الفعلية في الشيت غالبًا تنجح. نرسل محاولة احتياطية "أرسل بدون قراءة الرد"
+    // لضمان وصول البيانات، والحماية من التكرار على الخادم تمنع تكرار الصف حتى لو وصلت الطلبتان.
+  }
+
+  try{
+    await fetch(CONFIG.SCRIPT_URL, {
+      method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'},
+      body: payload
+    });
+    status.className = 'status ok no-print';
+    status.textContent = I18N[currentLang].savedOk;
+  }catch(err2){
     status.className = 'status err no-print';
     status.textContent = I18N[currentLang].savedErr;
   }
 }
-el('saveBtn').onclick = ()=> syncResultToDatabase();
 
 /* ---------- واتساب ---------- */
 el('waBtn').onclick = ()=>{
@@ -1231,7 +1247,7 @@ function applyI18n(){
   el('lblParentPhone').textContent = L.parentPhone; el('phoneHint').innerHTML = L.phoneHint;
   el('startBtn').textContent = L.startBtn;
   el('prevBtn').textContent = L.prev;
-  el('tSave').textContent = L.save; el('tWa').textContent = L.wa; el('tImg').textContent = L.img;
+  el('tWa').textContent = L.wa; el('tImg').textContent = L.img;
   el('tPrint').textContent = L.print; el('tRestart').textContent = L.restart;
   el('tFooter').textContent = L.footer;
 
