@@ -150,23 +150,93 @@ input:focus,select:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 
 @keyframes pop{0%{opacity:0;transform:translateY(0) scale(.4)}20%{opacity:1}100%{opacity:0;transform:translateY(-60px) scale(1)}}
 
 .footer-note{text-align:center;font-size:11.5px;color:#93A4B8;margin-top:26px;}
+
+/* ===== إضافات: نطق، بطاقات إنجاز، مقارنة الصف، بطاقة تعريف ===== */
+.qtext-row{display:flex;align-items:flex-start;gap:10px;}
+.qtext-row .qtext{flex:1;}
+.speak-btn{flex:none;width:40px;height:40px;border-radius:50%;border:1.6px solid var(--line);
+  background:#fff;font-size:17px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.15s;}
+.speak-btn:hover{border-color:var(--cyan);background:#F5FBFE;}
+.speak-btn.speaking{background:var(--cyan);border-color:var(--cyan);animation:pulse 1.2s ease infinite;}
+
+.achievement-badge{display:inline-flex;align-items:center;gap:10px;margin-top:14px;padding:10px 20px;
+  border-radius:16px;background:linear-gradient(120deg,#FFF8E8,#fff);border:1.6px solid #F1DFA6;
+  animation:popIn .5s cubic-bezier(.2,.9,.25,1.4) both;}
+@keyframes popIn{0%{opacity:0;transform:scale(.6)}70%{transform:scale(1.06)}100%{opacity:1;transform:scale(1)}}
+.ach-icon{font-size:26px;}
+.ach-name{font-weight:800;color:var(--navy);font-size:14px;}
+
+.class-compare{margin-top:20px;border:1.6px solid var(--line);border-radius:14px;padding:14px 16px;background:#FBFDFF;}
+.cc-title{font-size:12.5px;font-weight:800;color:var(--blue);margin-bottom:10px;}
+.cc-row{display:grid;grid-template-columns:76px 1fr 42px;align-items:center;gap:8px;font-size:12.5px;font-weight:700;margin-bottom:8px;}
+.cc-row .track{height:10px;background:#EEF3F8;border-radius:999px;overflow:hidden;}
+.cc-row .fill{height:100%;border-radius:999px;width:0;transition:width 1s ease;}
+.cc-note{font-size:11px;color:#8a99ab;margin-top:2px;}
+
+#idCardOuter{position:fixed;top:-9999px;inset-inline-start:-9999px;}
+#idCard{width:380px;padding:22px;border-radius:20px;background:linear-gradient(150deg,#fff,#F6F9FC 70%);
+  border:2px solid var(--line);box-shadow:var(--shadow);text-align:center;font-family:'Cairo',sans-serif;position:relative;overflow:hidden;}
+#idCard::before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,var(--navy),var(--blue));
+  height:64px;top:0;left:0;right:0;border-radius:20px 20px 60% 60%/20px 20px 30px 30px;}
+.idc-top{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:10px;padding-top:8px;}
+.idc-top img{width:34px;height:34px;object-fit:contain;background:#fff;border-radius:8px;padding:3px;}
+.idc-school{color:#fff;font-weight:800;font-size:13px;}
+.idc-icon{font-size:44px;margin-top:26px;}
+.idc-name{font-weight:900;color:var(--navy);font-size:19px;margin-top:6px;}
+.idc-style{font-weight:800;color:var(--blue);font-size:14px;margin-top:4px;}
+.idc-meta{font-size:11.5px;color:#7A8CA3;margin-top:6px;}
+.idc-footer{margin-top:16px;font-size:10.5px;color:#B7C2CF;border-top:1px dashed var(--line);padding-top:8px;}
+
 .disclaimer{font-size:11px;color:#8a6d00;background:#FFF8E8;border:1px solid #F1DFA6;border-radius:10px;padding:10px 12px;margin-top:14px;line-height:1.8;}
 
 @media print{
+  @page{ size:A4; margin:10mm; }
   body{background:#fff !important;}
-  .pinwheel,.topbar,.actions,.navrow,.tabs,.no-print,.progress-wrap{display:none !important;}
+  .pinwheel,.topbar,.actions,.navrow,.tabs,.no-print,.progress-wrap,.footer-note{display:none !important;}
   .tabpanel{display:block !important;}
   .app{max-width:100%;padding:0;}
   .card{box-shadow:none;border:none;padding:0;margin-top:0;}
-  .print-header{display:flex;align-items:center;gap:14px;border-bottom:4px solid var(--navy);padding-bottom:14px;margin-bottom:18px;}
-  .print-header img{width:56px;height:56px;object-fit:contain;}
-  .print-header .pt{font-size:18px;font-weight:800;color:var(--navy);}
-  .print-header .ps{font-size:11px;color:var(--blue);font-weight:700;}
-  .compass-big{width:190px;height:190px;}
-  .dominant-badge{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+
+  .print-header{
+    display:flex;align-items:center;gap:14px;
+    background:linear-gradient(120deg,var(--navy),var(--blue) 75%);
+    border-radius:12px;padding:12px 16px;margin-bottom:12px;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact;
+  }
+  .print-header img{width:44px;height:44px;object-fit:contain;background:#fff;border-radius:10px;padding:4px;}
+  .print-header-text{color:#fff;}
+  .ph-sparkle{font-size:9px;opacity:.85;letter-spacing:2px;}
+  .print-header .pt{font-size:15px;font-weight:800;color:#fff;}
+  .print-header .ps{font-size:9.5px;color:#DCEEF9;font-weight:600;}
+
+  .result-head{margin-bottom:4px;}
+  .result-head h2{font-size:16px;margin:2px 0;}
+  .result-head p{font-size:10px;}
+  .section-eyebrow{font-size:9.5px;}
+
+  .visual-stats-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:12px;align-items:start;margin-top:6px;}
+  .vg-visual{text-align:center;}
+  .compass-big{width:135px;height:135px;margin:0 auto;}
+  .dominant-badge{font-size:9.5px;padding:5px 10px;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  .achievement-badge{padding:5px 10px;margin-top:6px;gap:5px;}
+  .ach-icon{font-size:15px;}
+  .ach-name{font-size:9.5px;}
+  .bars{margin-top:2px;gap:6px;}
+  .barrow{grid-template-columns:70px 1fr 30px;font-size:9.5px;}
+  .barrow .track{height:7px;}
   .barrow .fill{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
-  .tabpanel h4{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
-  .print-footer{display:block !important;margin-top:26px;border-top:2px solid var(--line);padding-top:10px;font-size:10.5px;color:#8aa;text-align:center;}
+  .disclaimer{font-size:8px;padding:6px 8px;margin-top:8px;}
+
+  .reco-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:10px;}
+  .tabpanel{font-size:9.5px;line-height:1.55;padding-top:0;}
+  .tabpanel h4{margin:6px 0 3px;font-size:10px;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  .tabpanel ul{padding-inline-start:14px;}
+  .tabpanel li{margin-bottom:2px;}
+
+  .print-footer{
+    display:block !important;margin-top:12px;padding-top:8px;border-top:1.5px solid var(--line);
+    font-size:9.5px;color:var(--navy);font-weight:800;text-align:center;letter-spacing:.2px;
+  }
 }
 .print-footer{display:none;}
 </style>
@@ -184,6 +254,7 @@ input:focus,select:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 
       <p class="tagline" id="tTagline">أكثر من تعليم 💙</p>
     </div>
     <div class="header-actions no-print">
+      <button class="lang-toggle" id="muteToggle" title="كتم/تشغيل الصوت">🔈</button>
       <button class="lang-toggle" data-lang="ar" id="langAr">AR</button>
       <button class="lang-toggle" data-lang="en" id="langEn">EN</button>
       <button class="lang-toggle" data-lang="fr" id="langFr">FR</button>
@@ -251,7 +322,10 @@ input:focus,select:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 
   <!-- ===================== SCREEN 2 ===================== -->
   <div class="card hidden" id="screenQuiz">
     <div class="qmeta" id="qMeta"></div>
-    <div class="qtext" id="qText"></div>
+    <div class="qtext-row">
+      <div class="qtext" id="qText"></div>
+      <button class="speak-btn hidden no-print" id="speakBtn" title="استمع للسؤال">🔊</button>
+    </div>
     <div class="options" id="qOptions"></div>
     <div class="navrow">
       <button class="btn btn-outline" id="prevBtn">السابق</button>
@@ -264,7 +338,11 @@ input:focus,select:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 
     <div id="resultExportArea" style="position:relative">
       <div class="print-header">
         <img id="logoImgPrint" src="" alt="">
-        <div><div class="pt" id="printHTitle">بوصلة دينا للتعلّم</div><div class="ps" id="printHSub">تقرير نتيجة الطالب لولي الأمر</div></div>
+        <div class="print-header-text">
+          <div class="ph-sparkle">✦ ✦ ✧</div>
+          <div class="pt" id="printHTitle">بوصلة دينا للتعلّم</div>
+          <div class="ps" id="printHSub">تقرير نتيجة الطالب لولي الأمر</div>
+        </div>
       </div>
       <div class="result-head">
         <div class="section-eyebrow" id="tResultEyebrow">نتيجة بوصلة دينا للتعلّم</div>
@@ -272,44 +350,90 @@ input:focus,select:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 
         <p id="resMeta">—</p>
       </div>
 
-      <div class="compass-big" id="compassBigWrap">
-        <svg viewBox="0 0 240 240">
-          <circle cx="120" cy="120" r="105" fill="#fff" stroke="#DCE6F0" stroke-width="2"/>
-          <circle cx="120" cy="120" r="76" fill="none" stroke="#EEF3F8" stroke-width="1"/>
-          <text id="lblV" x="120" y="22" text-anchor="middle" font-size="12" font-weight="800" fill="#3AB1DB">بصري</text>
-          <text id="lblA" x="218" y="124" text-anchor="middle" font-size="12" font-weight="800" fill="#C99A3C">سمعي</text>
-          <text id="lblK" x="120" y="230" text-anchor="middle" font-size="12" font-weight="800" fill="#2E9E6B">حركي</text>
-          <text id="lblR" x="22" y="124" text-anchor="middle" font-size="12" font-weight="800" fill="#8B5FBF">قرائي</text>
-          <g class="needle" id="bigNeedle">
-            <path d="M120 36 L129 120 L120 204 L111 120 Z" fill="#082B5A" opacity="0.9"/>
-            <circle cx="120" cy="120" r="9" fill="#082B5A"/>
-          </g>
-        </svg>
+      <div class="visual-stats-grid">
+        <div class="vg-visual">
+          <div class="compass-big" id="compassBigWrap">
+            <svg viewBox="0 0 240 240">
+              <circle cx="120" cy="120" r="105" fill="#fff" stroke="#DCE6F0" stroke-width="2"/>
+              <circle cx="120" cy="120" r="76" fill="none" stroke="#EEF3F8" stroke-width="1"/>
+              <text id="lblV" x="120" y="22" text-anchor="middle" font-size="12" font-weight="800" fill="#3AB1DB">بصري</text>
+              <text id="lblA" x="218" y="124" text-anchor="middle" font-size="12" font-weight="800" fill="#C99A3C">سمعي</text>
+              <text id="lblK" x="120" y="230" text-anchor="middle" font-size="12" font-weight="800" fill="#2E9E6B">حركي</text>
+              <text id="lblR" x="22" y="124" text-anchor="middle" font-size="12" font-weight="800" fill="#8B5FBF">قرائي</text>
+              <g class="needle" id="bigNeedle">
+                <path d="M120 36 L129 120 L120 204 L111 120 Z" fill="#082B5A" opacity="0.9"/>
+                <circle cx="120" cy="120" r="9" fill="#082B5A"/>
+              </g>
+            </svg>
+          </div>
+          <div style="text-align:center"><span class="dominant-badge" id="domBadge">—</span></div>
+          <div style="text-align:center" id="achievementWrap">
+            <div class="achievement-badge" id="achievementBadge">
+              <span class="ach-icon" id="achIcon">🎨</span>
+              <span class="ach-name" id="achName">—</span>
+            </div>
+          </div>
+        </div>
+        <div class="vg-stats">
+          <div class="bars" id="bars"></div>
+          <div class="disclaimer hidden" id="cogDisclaimer"></div>
+        </div>
       </div>
-      <div style="text-align:center"><span class="dominant-badge" id="domBadge">—</span></div>
-      <div class="bars" id="bars"></div>
-      <div class="disclaimer hidden" id="cogDisclaimer"></div>
-    </div>
 
-    <div class="tabs no-print">
-      <div class="tab active" data-tab="parent" id="tabParent">لولي الأمر</div>
-      <div class="tab" data-tab="study" id="tabStudy">أسلوب المذاكرة الأمثل</div>
+      <div class="class-compare hidden no-print" id="classCompareWrap">
+        <div class="cc-title" id="ccTitle">مقارنة مجهولة بمتوسط الصف</div>
+        <div class="cc-row">
+          <span id="ccYouLabel">أنت</span>
+          <div class="track"><div class="fill" id="ccYouFill" style="background:var(--blue)"></div></div>
+          <span id="ccYouPct">0%</span>
+        </div>
+        <div class="cc-row">
+          <span id="ccClassLabel">متوسط الصف</span>
+          <div class="track"><div class="fill" id="ccClassFill" style="background:var(--gold)"></div></div>
+          <span id="ccClassPct">0%</span>
+        </div>
+        <div class="cc-note" id="ccNote"></div>
+      </div>
+
+      <div class="tabs no-print">
+        <div class="tab active" data-tab="parent" id="tabParent">لولي الأمر</div>
+        <div class="tab" data-tab="study" id="tabStudy">أسلوب المذاكرة الأمثل</div>
+      </div>
+      <div class="reco-grid">
+        <div class="tabpanel active" id="panel-parent"></div>
+        <div class="tabpanel" id="panel-study"></div>
+      </div>
+      <div class="print-footer" id="printFooter"></div>
     </div>
-    <div class="tabpanel active" id="panel-parent"></div>
-    <div class="tabpanel" id="panel-study"></div>
-    <div class="print-footer" id="printFooter"></div>
 
     <div class="actions no-print">
       <button class="btn btn-wa" id="waBtn">📱 <span id="tWa">إرسال ملخص واتساب لولي الأمر</span></button>
       <button class="btn btn-outline" id="imgBtn">⬇️ <span id="tImg">حفظ كصورة</span></button>
+      <button class="btn btn-outline" id="idCardBtn">🪪 <span id="tIdCard">بطاقة تعريف التعلّم</span></button>
       <button class="btn btn-outline" id="printBtn">🖨️ <span id="tPrint">طباعة التقرير</span></button>
       <button class="btn btn-outline" id="restartBtn"><span id="tRestart">اختبار جديد</span></button>
     </div>
     <div class="status pending hidden no-print" id="syncStatus"></div>
   </div>
 
+  <!-- ===================== بطاقة تعريف التعلّم (مخفية، تُصدَّر كصورة) ===================== -->
+  <div id="idCardOuter" class="hidden">
+    <div id="idCard">
+      <div class="idc-top">
+        <img id="idCardLogo" src="" alt="">
+        <div class="idc-school" id="idCardSchool">مدارس دينا</div>
+      </div>
+      <div class="idc-icon" id="idCardIcon">🎨</div>
+      <div class="idc-name" id="idCardName">—</div>
+      <div class="idc-style" id="idCardStyle">—</div>
+      <div class="idc-meta" id="idCardMeta">—</div>
+      <div class="idc-footer" id="idCardFooter">بوصلة دينا للتعلّم</div>
+    </div>
+  </div>
+
   <div class="footer-note" id="tFooter">بوصلة دينا للتعلّم — أداة داخلية لمدارس دينا · جميع المراحل من رياض الأطفال إلى الثانوي</div>
 </div>
+
 <script>
 const LOGO_DATA_URI = "data:image/webp;base64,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";
 document.getElementById('logoImg').src = LOGO_DATA_URI;
@@ -393,7 +517,11 @@ const I18N = {
     savedDuplicate:'تم رصد إرسال مطابق قبل قليل لنفس الطالب — لم تُضَف نتيجة مكرّرة (النسخة المحلية محفوظة).',
     waMsgIntro:(pn)=>`مرحبًا ${pn||'ولي الأمر'} 🌟`, waMsgResult:(s)=>`هذه نتيجتك مع بوصلة دينا للطالب/ة ${s}:`,
     waDominant:'الأبرز', waSecondary:'الثانوي', waTip:'نصيحة سريعة', waFooter:(b)=>`مدارس دينا — ${b} 🏫`,
-    cogDisclaimer:'⚠️ هذا المقياس أداة إثرائية غير تشخيصية، ولا يقيس معدل الذكاء (IQ) ولا يغني عن تقييم نفسي تربوي متخصص لدى مختص مرخّص عند الحاجة.'
+    cogDisclaimer:'⚠️ هذا المقياس أداة إثرائية غير تشخيصية، ولا يقيس معدل الذكاء (IQ) ولا يغني عن تقييم نفسي تربوي متخصص لدى مختص مرخّص عند الحاجة.',
+    schoolBrandName:'مدارس دينا العالمية',
+    classCompareTitle:'مقارنة مجهولة الهوية بمتوسط الصف', ccYou:'أنت', ccClassAvg:'متوسط الصف',
+    ccNote:(n)=>`مبنية على ${n} نتيجة مسجّلة لنفس الصف والفصل — بدون كشف هوية أي طالب آخر.`,
+    idCard:'بطاقة تعريف التعلّم'
   },
   en:{ dir:'ltr', title:'Dina Learning Compass', tagline:'More than education 💙',
     modeEyebrow:'Start', modeTitle:'Choose an assessment type',
@@ -420,7 +548,11 @@ const I18N = {
     savedDuplicate:'A matching submission for this student was just received — no duplicate row was added (local copy saved).',
     waMsgIntro:(pn)=>`Hello ${pn||'Parent'} 🌟`, waMsgResult:(s)=>`Here is the Dina Compass result for ${s}:`,
     waDominant:'Dominant', waSecondary:'Secondary', waTip:'Quick tip', waFooter:(b)=>`Dina Schools — ${b} 🏫`,
-    cogDisclaimer:'⚠️ This is an enrichment tool, not a diagnostic test. It does not measure IQ and does not replace a licensed psycho-educational evaluation when one is needed.'
+    cogDisclaimer:'⚠️ This is an enrichment tool, not a diagnostic test. It does not measure IQ and does not replace a licensed psycho-educational evaluation when one is needed.',
+    schoolBrandName:'Dina International Schools',
+    classCompareTitle:'Anonymous comparison with class average', ccYou:'You', ccClassAvg:'Class Average',
+    ccNote:(n)=>`Based on ${n} recorded results from the same grade and section — no other student is identified.`,
+    idCard:'Learning ID Card'
   },
   fr:{ dir:'ltr', title:'Boussole d\u2019apprentissage Dina', tagline:'Plus que l\u2019éducation 💙',
     modeEyebrow:'Commencer', modeTitle:'Choisissez un type d\u2019évaluation',
@@ -447,7 +579,11 @@ const I18N = {
     savedDuplicate:'Un envoi identique pour cet élève vient d\u2019être reçu — aucune ligne en double n\u2019a été ajoutée (copie locale enregistrée).',
     waMsgIntro:(pn)=>`Bonjour ${pn||'cher parent'} 🌟`, waMsgResult:(s)=>`Voici le résultat Boussole Dina pour ${s} :`,
     waDominant:'Dominant', waSecondary:'Secondaire', waTip:'Conseil rapide', waFooter:(b)=>`Écoles Dina — ${b} 🏫`,
-    cogDisclaimer:'⚠️ Cet outil est destiné à l\u2019enrichissement, pas au diagnostic. Il ne mesure pas le QI et ne remplace pas une évaluation psychopédagogique par un professionnel agréé si besoin.'
+    cogDisclaimer:'⚠️ Cet outil est destiné à l\u2019enrichissement, pas au diagnostic. Il ne mesure pas le QI et ne remplace pas une évaluation psychopédagogique par un professionnel agréé si besoin.',
+    schoolBrandName:'Écoles Dina International',
+    classCompareTitle:'Comparaison anonyme avec la moyenne de la classe', ccYou:'Vous', ccClassAvg:'Moyenne de la classe',
+    ccNote:(n)=>`Basé sur ${n} résultats enregistrés pour ce niveau et cette classe — sans identifier aucun autre élève.`,
+    idCard:'Carte d\u2019identité d\u2019apprentissage'
   }
 };
 
@@ -556,7 +692,7 @@ primaryLower: [
   en:{t:"My best way to understand a math problem:", o:["A drawing or diagram","The teacher explaining step by step","Using tangible tools (like blocks)","Reading the problem and writing the solution"]},
   fr:{t:"Ma meilleure façon de comprendre un problème de maths :", o:["Un dessin ou schéma","Le professeur explique étape par étape","Utiliser du matériel concret (des blocs)","Lire le problème et écrire la solution"]}},
  {styles:['V','A','K','R'],
-  ar:{t:"أثناء الحصة، ينشتت تركيزي إذا:", o:["السبورة فيها كتابة كثيرة بلا صور","الصوت رتيب بلا تنويع","جلست فترة طويلة بدون حركة","ما فيه نص أقرأه بنفسي"]},
+  ar:{t:"أثناء الحصة، يتشتّت تركيزي إذا:", o:["السبورة فيها كتابة كثيرة بلا صور","الصوت رتيب بلا تنويع","جلست فترة طويلة بدون حركة","ما فيه نص أقرأه بنفسي"]},
   en:{t:"During class, I lose focus if:", o:["The board has lots of text with no pictures","The voice is monotone with no variation","I sit still for too long","There's no text for me to read myself"]},
   fr:{t:"En classe, je perds ma concentration si :", o:["Le tableau a beaucoup de texte sans images","La voix est monotone","Je reste assis trop longtemps sans bouger","Il n\u2019y a pas de texte à lire moi-même"]}},
  {styles:['V','A','K','R'],
@@ -700,7 +836,7 @@ intermediate: [
   en:{t:"Memorizing new scientific terms, I succeed most when I:", o:["Link them to drawings or icons","Repeat them aloud several times","Use cards I sort and play with","Write them in a dedicated glossary notebook"]},
   fr:{t:"Pour mémoriser des termes scientifiques, je réussis mieux quand je :", o:["Les associe à des dessins ou icônes","Les répète à voix haute plusieurs fois","Utilise des fiches que je trie et manipule","Les écris dans un carnet de vocabulaire"]}},
  {styles:['V','A','K','R'],
-  ar:{t:"عند تحضير عرض ديني أو اجتماعي (إذاعة، ندوة)، أفضّل:", o:["تجهيز عرض شرائح جذاب","التدرب على الإلقاء الشفهي","تمثيل جزء من الموضوع عمليًا","كتابة نص العرض بالكامل"]},
+  ar:{t:"عند تحضير فقرة للإذاعة المدرسية أو ندوة، أفضّل:", o:["تجهيز عرض شرائح جذاب","التدرب على الإلقاء الشفهي","تمثيل جزء من الموضوع عمليًا","كتابة نص العرض بالكامل"]},
   en:{t:"Preparing a school assembly or talk, I prefer to:", o:["Prepare an attractive slideshow","Practice verbal delivery","Act out part of the topic practically","Write the full script"]},
   fr:{t:"Pour préparer un exposé scolaire, je préfère :", o:["Préparer un diaporama attractif","M\u2019entraîner à la présentation orale","Mimer une partie du sujet","Écrire le texte complet"]}}
 ]
@@ -779,13 +915,13 @@ for (const key in QBANKS){
    ============================================================ */
 const COG_BANKS = {
 young: [
- {cat:'L', correct:0, ar:{t:"دائرة، مربع، دائرة، مربع، ...ماذا بعد؟", o:["دائرة","مثلث","نجمة","مربع"]},
+ {cat:'L', correct:0, ar:{t:"دائرة، مربع، دائرة، مربع، ... ماذا بعد؟", o:["دائرة","مثلث","نجمة","مربع"]},
   en:{t:"Circle, square, circle, square, ... what's next?", o:["Circle","Triangle","Star","Square"]},
   fr:{t:"Cercle, carré, cercle, carré, ... et ensuite ?", o:["Cercle","Triangle","Étoile","Carré"]}},
  {cat:'L', correct:2, ar:{t:"أي كلمة مختلفة عن البقية؟", o:["تفاحة","موزة","سيارة","برتقالة"]},
   en:{t:"Which word doesn't belong?", o:["Apple","Banana","Car","Orange"]},
   fr:{t:"Quel mot ne va pas avec les autres ?", o:["Pomme","Banane","Voiture","Orange"]}},
- {cat:'L', correct:1, ar:{t:"٢، ٤، ٦، ٨، ...ما هو التالي؟", o:["٩","١٠","١٢","٨"]},
+ {cat:'L', correct:1, ar:{t:"٢، ٤، ٦، ٨، ... ما هو التالي؟", o:["٩","١٠","١٢","٨"]},
   en:{t:"2, 4, 6, 8, ... what comes next?", o:["9","10","12","8"]},
   fr:{t:"2, 4, 6, 8, ... quel est le suivant ?", o:["9","10","12","8"]}},
  {cat:'N', correct:0, ar:{t:"عكس كلمة \"كبير\":", o:["صغير","طويل","سريع","جميل"]},
@@ -799,7 +935,7 @@ young: [
   fr:{t:"Lequel est un fruit ?", o:["Chaise","Pomme","Voiture","Livre"]}}
 ],
 middle: [
- {cat:'L', correct:2, ar:{t:"٥، ١٠، ١٥، ٢٠، ...ما هو التالي؟", o:["٢٢","٢١","٢٥","٣٠"]},
+ {cat:'L', correct:2, ar:{t:"٥، ١٠، ١٥، ٢٠، ... ما هو التالي؟", o:["٢٢","٢١","٢٥","٣٠"]},
   en:{t:"5, 10, 15, 20, ... what comes next?", o:["22","21","25","30"]},
   fr:{t:"5, 10, 15, 20, ... quel est le suivant ?", o:["22","21","25","30"]}},
  {cat:'L', correct:0, ar:{t:"يد : أصابع :: قدم : ؟", o:["أصابع القدم","حذاء","كعب","ساق"]},
@@ -819,7 +955,7 @@ middle: [
   fr:{t:"Synonyme de « heureux » :", o:["Joyeux","Triste","Fâché","Effrayé"]}}
 ],
 older: [
- {cat:'L', correct:1, ar:{t:"٢، ٦، ١٨، ٥٤، ...ما هو التالي؟ (×٣ في كل مرة)", o:["١٠٨","١٦٢","٢١٦","٨١"]},
+ {cat:'L', correct:1, ar:{t:"٢، ٦، ١٨، ٥٤، ... ما هو التالي؟ (×٣ في كل مرة)", o:["١٠٨","١٦٢","٢١٦","٨١"]},
   en:{t:"2, 6, 18, 54, ... what's next? (×3 each time)", o:["108","162","216","81"]},
   fr:{t:"2, 6, 18, 54, ... suivant ? (×3 à chaque fois)", o:["108","162","216","81"]}},
  {cat:'L', correct:0, ar:{t:"كاتب : كتاب :: رسام : ؟", o:["لوحة","فرشاة","متحف","لون"]},
@@ -956,13 +1092,13 @@ QBANKS.secondary.push(
    أسئلة إضافية — مقياس المهارات المعرفية (رفع العدد لكل فئة عمرية)
    ============================================================ */
 COG_BANKS.young.push(
- {cat:'L', correct:2, ar:{t:"مثلث، مثلث، مربع، مثلث، مثلث، ...ماذا بعد؟", o:["مثلث","دائرة","مربع","نجمة"]},
+ {cat:'L', correct:2, ar:{t:"مثلث، مثلث، مربع، مثلث، مثلث، ... ماذا بعد؟", o:["مثلث","دائرة","مربع","نجمة"]},
   en:{t:"Triangle, triangle, square, triangle, triangle, ... what's next?", o:["Triangle","Circle","Square","Star"]},
   fr:{t:"Triangle, triangle, carré, triangle, triangle, ... et après ?", o:["Triangle","Cercle","Carré","Étoile"]}},
- {cat:'L', correct:1, ar:{t:"أي شكل لا ينتمي للمجموعة؟", o:["كلب","قطة","طاولة","أرنب"]},
+ {cat:'L', correct:2, ar:{t:"أي مما يلي لا ينتمي للمجموعة؟", o:["كلب","قطة","طاولة","أرنب"]},
   en:{t:"Which one doesn't belong?", o:["Dog","Cat","Table","Rabbit"]},
   fr:{t:"Lequel ne va pas avec les autres ?", o:["Chien","Chat","Table","Lapin"]}},
- {cat:'L', correct:0, ar:{t:"١، ٢، ٣، ٤، ...ما هو التالي؟", o:["٥","٧","٦","٤"]},
+ {cat:'L', correct:0, ar:{t:"١، ٢، ٣، ٤، ... ما هو التالي؟", o:["٥","٧","٦","٤"]},
   en:{t:"1, 2, 3, 4, ... what comes next?", o:["5","7","6","4"]},
   fr:{t:"1, 2, 3, 4, ... quel est le suivant ?", o:["5","7","6","4"]}},
  {cat:'N', correct:2, ar:{t:"عكس كلمة \"فوق\":", o:["يمين","بعيد","تحت","قريب"]},
@@ -976,7 +1112,7 @@ COG_BANKS.young.push(
   fr:{t:"Lequel est un animal ?", o:["Table","Livre","Chat","Stylo"]}}
 );
 COG_BANKS.middle.push(
- {cat:'L', correct:2, ar:{t:"٣، ٦، ١٢، ٢٤، ...ما هو التالي؟ (×٢ في كل مرة)", o:["٣٦","٤٠","٤٨","٣٠"]},
+ {cat:'L', correct:2, ar:{t:"٣، ٦، ١٢، ٢٤، ... ما هو التالي؟ (×٢ في كل مرة)", o:["٣٦","٤٠","٤٨","٣٠"]},
   en:{t:"3, 6, 12, 24, ... what's next? (×2 each time)", o:["36","40","48","30"]},
   fr:{t:"3, 6, 12, 24, ... suivant ? (×2 à chaque fois)", o:["36","40","48","30"]}},
  {cat:'L', correct:1, ar:{t:"سمك : ماء :: طائر : ؟", o:["عش","هواء","ريش","شجرة"]},
@@ -996,7 +1132,7 @@ COG_BANKS.middle.push(
   fr:{t:"Synonyme de « beau » :", o:["Grand","Loin","Ravissant","Rapide"]}}
 );
 COG_BANKS.older.push(
- {cat:'L', correct:2, ar:{t:"١، ١، ٢، ٣، ٥، ٨، ...ما هو التالي؟ (كل رقم = مجموع السابقين)", o:["١٠","١١","١٣","١٥"]},
+ {cat:'L', correct:2, ar:{t:"١، ١، ٢، ٣، ٥، ٨، ... ما هو التالي؟ (كل رقم = مجموع السابقين)", o:["١٠","١١","١٣","١٥"]},
   en:{t:"1, 1, 2, 3, 5, 8, ... what's next? (each = sum of prior two)", o:["10","11","13","15"]},
   fr:{t:"1, 1, 2, 3, 5, 8, ... suivant ? (somme des deux précédents)", o:["10","11","13","15"]}},
  {cat:'L', correct:2, ar:{t:"طبيب : مستشفى :: قاضٍ : ؟", o:["سجن","شرطة","محكمة","قانون"]},
@@ -1020,8 +1156,78 @@ COG_BANKS.older.push(
 /* ============================================================
    حالة التطبيق ومنطق التشغيل
    ============================================================ */
-let state = { division:null, branch:null, gradeKey:null, bankKey:null, section:null, qIndex:0, answers:[], student:{} };
+let state = { division:null, branch:null, gradeKey:null, bankKey:null, section:null, qIndex:0, answers:[], student:{}, shuffledBank:null };
 let lastResult = null;
+
+/* ================= الصوت (تأثيرات بسيطة + تشغيل/كتم) ================= */
+let soundEnabled = true;
+let audioCtx = null;
+function getAudioCtx(){
+  if(!audioCtx){ try{ audioCtx = new (window.AudioContext||window.webkitAudioContext)(); }catch(e){ return null; } }
+  return audioCtx;
+}
+function playTone(freq, dur, delay){
+  if(!soundEnabled) return;
+  const ctx = getAudioCtx(); if(!ctx) return;
+  const t0 = ctx.currentTime + (delay||0);
+  const osc = ctx.createOscillator(); const gain = ctx.createGain();
+  osc.type = 'sine'; osc.frequency.setValueAtTime(freq, t0);
+  gain.gain.setValueAtTime(0.0001, t0);
+  gain.gain.exponentialRampToValueAtTime(0.12, t0+0.02);
+  gain.gain.exponentialRampToValueAtTime(0.0001, t0+dur);
+  osc.connect(gain); gain.connect(ctx.destination);
+  osc.start(t0); osc.stop(t0+dur+0.02);
+}
+function playSelectSound(){ playTone(660, 0.08); }
+function playResultFanfare(){ [523,659,784,1047].forEach((f,i)=> playTone(f, 0.22, i*0.11)); }
+
+/* ================= قراءة السؤال صوتيًا (لمرحلة الروضة KG) ================= */
+function speakCurrentQuestion(){
+  if(!('speechSynthesis' in window)) return;
+  const q = activeBank()[state.qIndex];
+  if(!q) return;
+  const text = q[currentLang].t + '. ' + q[currentLang].o.join('. ');
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = currentLang==='ar' ? 'ar-SA' : (currentLang==='fr' ? 'fr-FR' : 'en-US');
+  u.rate = 0.92;
+  const btn = el('speakBtn');
+  btn.classList.add('speaking');
+  u.onend = ()=> btn.classList.remove('speaking');
+  u.onerror = ()=> btn.classList.remove('speaking');
+  window.speechSynthesis.speak(u);
+}
+
+/* ================= خلط الأسئلة والخيارات (نسخة عشوائية لكل محاولة) ================= */
+function shuffleArray(arr){
+  for(let i=arr.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [arr[i],arr[j]]=[arr[j],arr[i]]; }
+  return arr;
+}
+function shuffleQuestionOptions(q){
+  const n = q.ar.o.length;
+  const perm = shuffleArray([...Array(n).keys()]);
+  const nq = { };
+  ['ar','en','fr'].forEach(l=>{ nq[l] = { t: q[l].t, o: perm.map(idx=>q[l].o[idx]) }; });
+  if(q.styles) nq.styles = perm.map(idx=>q.styles[idx]);
+  if(typeof q.correct === 'number') nq.correct = perm.indexOf(q.correct);
+  if(q.cat) nq.cat = q.cat;
+  return nq;
+}
+function buildShuffledBank(bank){
+  return shuffleArray(bank.map(q=>shuffleQuestionOptions(q)));
+}
+
+/* ================= بطاقات الإنجاز ================= */
+const BADGE_META = {
+  V:{ icon:'🎨', ar:'مستكشف بصري', en:'Visual Explorer', fr:'Explorateur visuel' },
+  A:{ icon:'🎧', ar:'ملتقط الأصوات', en:'Sound Catcher', fr:'Capteur de sons' },
+  K:{ icon:'🤸', ar:'بطل الحركة', en:'Motion Champion', fr:'Champion du mouvement' },
+  R:{ icon:'📚', ar:'صديق الكتاب', en:'Book Friend', fr:'Ami des livres' },
+  L:{ icon:'🧩', ar:'عبقري المنطق', en:'Logic Genius', fr:'Génie de la logique' },
+  N:{ icon:'🗣️', ar:'نجم الكلمات والأرقام', en:'Words & Numbers Star', fr:'Étoile des mots et nombres' }
+};
+
+
 function el(id){ return document.getElementById(id); }
 function esc(s){ return (s||'').toString().replace(/[<>&"]/g, c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c])); }
 
@@ -1099,8 +1305,9 @@ el('startBtn').onclick = ()=>{
     branch: branch[currentLang]
   };
   state.qIndex = 0;
-  const bank = currentMode==='compass' ? QBANKS[state.bankKey] : COG_BANKS[tierForBank(state.bankKey)];
-  state.answers = new Array(bank.length).fill(null);
+  const rawBank = currentMode==='compass' ? QBANKS[state.bankKey] : COG_BANKS[tierForBank(state.bankKey)];
+  state.shuffledBank = buildShuffledBank(rawBank);
+  state.answers = new Array(state.shuffledBank.length).fill(null);
   el('screenIntro').classList.add('hidden');
   el('screenQuiz').classList.remove('hidden');
   el('screenQuiz').classList.add('screen-enter');
@@ -1109,7 +1316,7 @@ el('startBtn').onclick = ()=>{
 };
 
 function activeBank(){
-  return currentMode==='compass' ? QBANKS[state.bankKey] : COG_BANKS[tierForBank(state.bankKey)];
+  return state.shuffledBank;
 }
 
 function renderQuestion(){
@@ -1117,6 +1324,16 @@ function renderQuestion(){
   const q = bank[state.qIndex];
   el('qMeta').textContent = I18N[currentLang].questionOf(state.qIndex+1, bank.length, getStageLabel(state.gradeKey));
   el('qText').textContent = q[currentLang].t;
+
+  const speakBtn = el('speakBtn');
+  if(state.bankKey==='kg'){
+    speakBtn.classList.remove('hidden');
+    speakBtn.onclick = speakCurrentQuestion;
+  } else {
+    speakBtn.classList.add('hidden');
+    if('speechSynthesis' in window) window.speechSynthesis.cancel();
+  }
+
   const optWrap = el('qOptions');
   optWrap.innerHTML = '';
   q[currentLang].o.forEach((optText, i)=>{
@@ -1124,7 +1341,7 @@ function renderQuestion(){
     opt.className = 'option' + (state.answers[state.qIndex]===i ? ' selected':'');
     opt.innerHTML = `<span class="dot"></span><span></span>`;
     opt.querySelector('span:last-child').textContent = optText;
-    opt.onclick = ()=>{ state.answers[state.qIndex] = i; renderQuestion(); };
+    opt.onclick = ()=>{ state.answers[state.qIndex] = i; playSelectSound(); renderQuestion(); };
     optWrap.appendChild(opt);
   });
   el('prevBtn').disabled = state.qIndex===0;
@@ -1188,6 +1405,7 @@ function showResult(){
   }
   renderResult();
   spawnConfetti();
+  playResultFanfare();
   syncResultToDatabase(); // حفظ تلقائي فور ظهور النتيجة، دون انتظار ضغط الزر
 }
 
@@ -1200,7 +1418,7 @@ function renderResult(){
   el('resMeta').textContent = `${getStageLabel(r.gradeKey)} — ${r.student.grade} (${r.student.section}) · ${r.student.division} · ${r.student.branch}`;
   el('printHTitle').textContent = L.title;
   el('printHSub').textContent = L.printSub;
-  el('printFooter').textContent = `${L.footer} · ${new Date(r.timestamp).toLocaleDateString(currentLang==='ar'?'ar-SA':(currentLang==='fr'?'fr-FR':'en-US'))}`;
+  el('printFooter').textContent = `${L.schoolBrandName} — ${r.student.branch || ''}`;
 
   if(r.mode==='compass'){
     el('tResultEyebrow').textContent = L.resultEyebrow;
@@ -1233,6 +1451,10 @@ function renderResult(){
        <h4>${styleName(sec)}</h4><ul>${RECS[sec].parent[currentLang].slice(0,2).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
     el('panel-study').innerHTML = `<h4>${esc(r.student.name||'')}</h4><ul>${STUDY_TIPS[dom][currentLang].map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
     el('tabParent').textContent = L.tabParent; el('tabStudy').textContent = L.tabStudy;
+
+    renderAchievementBadge(dom);
+    renderIdCard(dom, styleName(dom));
+    fetchClassComparison(dom);
   } else {
     el('tResultEyebrow').textContent = L.resultEyebrowCog;
     el('compassBigWrap').classList.add('hidden');
@@ -1259,8 +1481,58 @@ function renderResult(){
     el('panel-study').innerHTML =
       `<h4>${COG_CAT_META[sec][currentLang]}</h4><ul>${COG_TIPS[sec][currentLang].map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
     el('tabParent').textContent = L.tabParent; el('tabStudy').textContent = COG_CAT_META[sec][currentLang];
+
+    renderAchievementBadge(dom);
+    renderIdCard(dom, COG_CAT_META[dom][currentLang]);
+    el('classCompareWrap').classList.add('hidden');
   }
   el('syncStatus').className = 'status hidden no-print';
+}
+
+function renderAchievementBadge(key){
+  const meta = BADGE_META[key];
+  el('achIcon').textContent = meta.icon;
+  el('achName').textContent = meta[currentLang];
+}
+
+function renderIdCard(key, styleLabel){
+  const meta = BADGE_META[key];
+  el('idCardLogo').src = LOGO_DATA_URI;
+  el('idCardIcon').textContent = meta.icon;
+  el('idCardName').textContent = state.student.name || '—';
+  el('idCardStyle').textContent = styleLabel;
+  el('idCardMeta').textContent = `${state.student.grade} (${state.student.section}) · ${state.student.division}`;
+  const L = I18N[currentLang];
+  el('idCardSchool').textContent = state.student.division || 'مدارس دينا';
+  el('idCardFooter').textContent = L.title;
+}
+
+/* ================= مقارنة مجهولة الهوية بمتوسط الصف ================= */
+async function fetchClassComparison(domKey){
+  const wrap = el('classCompareWrap');
+  wrap.classList.add('hidden');
+  if(!CONFIG.SCRIPT_URL || CONFIG.SCRIPT_URL.includes('PASTE_YOUR')) return;
+  try{
+    const url = `${CONFIG.SCRIPT_URL}?action=classStats&grade=${encodeURIComponent(state.student.grade)}&section=${encodeURIComponent(state.student.section)}&token=${encodeURIComponent(CONFIG.APP_TOKEN)}`;
+    const resp = await fetch(url);
+    const data = await resp.json();
+    if(!data || !data.ok || (data.count||0) < 3) return; // حد أدنى للخصوصية: لا مقارنة إلا مع 3 نتائج فأكثر
+
+    const L = I18N[currentLang];
+    const youPct = lastResult.pct[domKey] || 0;
+    const classPct = (data.pct && data.pct[domKey]) || 0;
+    el('ccTitle').textContent = L.classCompareTitle;
+    el('ccYouLabel').textContent = L.ccYou;
+    el('ccClassLabel').textContent = L.ccClassAvg;
+    el('ccYouPct').textContent = youPct+'%';
+    el('ccClassPct').textContent = classPct+'%';
+    el('ccNote').textContent = L.ccNote(data.count);
+    wrap.classList.remove('hidden');
+    requestAnimationFrame(()=>{
+      el('ccYouFill').style.width = youPct+'%';
+      el('ccClassFill').style.width = classPct+'%';
+    });
+  }catch(err){ /* لا مقارنة إن تعذّر الاتصال — يتجاهل بصمت */ }
 }
 
 function spawnConfetti(){
@@ -1373,6 +1645,25 @@ el('imgBtn').onclick = ()=>{
 };
 el('printBtn').onclick = ()=> window.print();
 
+el('idCardBtn').onclick = ()=>{
+  const outer = el('idCardOuter');
+  outer.style.position = 'fixed'; outer.style.top='0'; outer.style.left='0'; outer.style.zIndex='-1';
+  outer.classList.remove('hidden');
+  html2canvas(el('idCard'), {backgroundColor:'#ffffff', scale:3}).then(canvas=>{
+    outer.classList.add('hidden');
+    const link = document.createElement('a');
+    link.download = `dina-id-card-${(state.student.name||'student').replace(/[^\p{L}\p{N}]+/gu,'-')}.png`;
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+  });
+};
+
+el('muteToggle').onclick = ()=>{
+  soundEnabled = !soundEnabled;
+  el('muteToggle').textContent = soundEnabled ? '🔈' : '🔇';
+  if(soundEnabled) playTone(880,0.08);
+};
+
 el('restartBtn').onclick = ()=>{
   el('screenResult').classList.add('hidden');
   el('screenMode').classList.remove('hidden');
@@ -1407,6 +1698,7 @@ function applyI18n(){
   el('startBtn').textContent = L.startBtn;
   el('prevBtn').textContent = L.prev;
   el('tWa').textContent = L.wa; el('tImg').textContent = L.img;
+  el('tIdCard').textContent = L.idCard;
   el('tPrint').textContent = L.print; el('tRestart').textContent = L.restart;
   el('tFooter').textContent = L.footer;
 
